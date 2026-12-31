@@ -1506,7 +1506,7 @@ const foes=[
  ['개굴','(작성중)','frog','#74c78a',1,95,52,10],
  ['양이','나 스듀방 만들고싶다고 까꽈꽈꼮','cat','#eb99c6',1,244,68,12],
  ['꿀콩','제가 그냥 바람이 나가지고 이혼을 하게 됬는데여 저 돈도없서여','bear','#efad57',2,262,69,13],
- ['콩','관리자가 메시지를 지웠습니다','imp','#69cbab',2,171,82,14],
+ ['콩','[관리자가 메시지를 지웠습니다]','imp','#69cbab',2,171,82,14],
  ['검은콩','암튼 내가 옳아서 글삭튀한 멤버입니다','bat','#7774bd',2,80,89,16],
  ['지지상렬','혹시 저 지금 고민 상담 해도 될까요..?','dog','#88a3e6',3,80,85,16],
  ['신우','커피 좋아하세요 저는 좋아해요 네','owl','#d69363',3,171,98,16],
@@ -1932,7 +1932,7 @@ heroes=[
  },
  {
   "name": "세린",
-  "q": "마네킹한테서 약간 오지콤을 느껴버렷다",
+  "q": "오운완",
   "r": 2,
   "pet": "cat",
   "rare": [
@@ -1940,15 +1940,11 @@ heroes=[
   ],
   "desc": "그녀의 취향과 전문용어가 점점 시장에 풀려나고있다.",
   "idx": 20,
-  "t": 5,
-  "choices": [
-   "마네킹한테서 약간 오지콤을 느껴버렷다",
-   "오운완"
-  ]
+  "t": 5
  },
  {
   "name": "여름",
-  "q": "메세지가 삭제되었습니다",
+  "q": "[메세지가 삭제되었습니다]",
   "r": 2,
   "pet": "imp",
   "rare": [
@@ -1958,7 +1954,7 @@ heroes=[
   "idx": 21,
   "t": 5,
   "choices": [
-   "메세지가 삭제되었습니다",
+   "[메세지가 삭제되었습니다]",
    "야간임"
   ]
  },
@@ -2422,17 +2418,39 @@ const battleLines={
  ],
  "송달시네마": [
   "영화볼사람~"
+ ],
+ "오지콤 세린": [
+  "마네킹한테서 약간 오지콤을 느껴버렷다"
  ]
 };
+const namedRoles={
+ "메리다 홍차": 0
+};
+// Bracket Kakao system notices, preserving spelling and punctuation even inside a quote.
+function formatLine(s){
+ return s.replace(/\[?(?:(?:(?:관리자|운영자|방장|부방장)(?:가|이|에\s*의해)\s*(?:메[시세]지(?:가|를)?\s*)?|메[시세]지(?:가|를)?\s*(?:(?:관리자|운영자|방장|부방장)에\s*의해\s*)?)(?:삭제\s*(?:되었습니다|됐습니다|하였습니다|했습니다|됨)|지웠습니다|지워졌습니다|가렸습니다|가려졌습니다|가린\s*메[시세]지입니다)|삭제된\s*메[시세]지(?:입니다)?)[.!]?\]?/g,match=>'['+match.replace(/^\[|\]$/g,'')+']')
+}
 function battleLine(c){
- const variants=battleLines[c.title||(c.evil?c.name:"")]||c.choices;
- return variants?.length?pick(variants):c.q
+ const pool=battleLines[c.title||(c.evil?c.name:'')]||c.choices;
+ return formatLine(pool?.length?pick(pool):c.q)
 }
 // Titles double as save and sprite keys. Keep keys stable across copy edits.
 const displayTitles={"웅니 말차":"말차 웅니","여신 히비":"히비여신","심연의 여름":"여름이었다"};
 const cardName=c=>displayTitles[c.title]||c.title||c.name;
 const cardFlavor=c=>c.title?(namedFlavors[c.title]||'(미정)'):c.desc;
-const named=heroes.flatMap(c=>c.rare.map(title=>({...c,title,desc:namedFlavors[title]||'(미정)'})));
+// Always resolve the role and quotes from the edition, never a stale save or the last outfit.
+function cardEdition(idx,title){
+ const base=heroes[idx];
+ if(!title||!base.rare.includes(title))return base;
+ const choices=battleLines[title]||base.choices;
+ return {...base,title,r:namedRoles[title]??base.r,choices,q:choices?.[0]??base.q,desc:namedFlavors[title]||'(미정)'}
+}
+function equipEdition(owned,title){
+ const card=cardEdition(owned.idx,title);
+ delete owned.title;delete owned.choices;
+ Object.assign(owned,card)
+}
+const named=heroes.flatMap(c=>c.rare.map(title=>cardEdition(c.idx,title)));
 const rankCap=10,recipe=26;
 let upgradeReceipt=null,encounters=new Set();
 let packCount=0,fragments={},forged={},recentIds=[];
@@ -2597,7 +2615,7 @@ try{let s=JSON.parse(localStorage.getItem(key));if(s){
  }
  sound=s.sound;pace=s.pace===2?2:1;tickets=Math.max(0,Number(s.tickets)||0);seen=new Set(s.seen);album=new Set(s.album);if(s.run?.party?.length>0&&foes[s.run.pos]&&s.run.party.every(x=>heroes[x.idx]?.name===x.name))run=s.run}}catch{}
 if(run){
- const syncCard=c=>({...heroes[c.idx],...(c.title?{title:c.title}:{}),copies:c.copies||0});
+ const syncCard=c=>({...cardEdition(c.idx,c.title),copies:c.copies||0});
  run.party=run.party.map(syncCard);run.roster=(run.roster||run.party).map(syncCard);run.medals??=foes[run.pos].f-1;
  upgradeRaid();
  let recovered=false;
@@ -2665,11 +2683,12 @@ function stars(c){
  return '<span class="rankStars" aria-label="별 '+n+'개">'+(n<=5?'★'.repeat(n):'★ × '+n)+'</span>'
 }
 function bigFace(card,owned,tag,initial,shard){
+ const shown={...card,copies:owned.copies};
  return `<span class="upFace">
  <span class="cardCrown">${stars(owned)}${type(card)}</span>
  ${pic(fullSprite(card),'fullArt')}
  <span class="cardCaption"><strong>${esc(cardName(card))}</strong>
- <span class="focusMeta"><small style="color:${skillColor[owned.r]}">${roleName(owned)}</small>${compactStats(owned,initial)}</span>
+ <span class="focusMeta"><small style="color:${skillColor[shown.r]}">${roleName(shown)}</small>${compactStats(shown,initial)}</span>
  <span class="flavor">${esc(cardFlavor(card))}</span></span>${prizeTag(tag)}${shard?`<span class="shardNotice">${shardIcon()}<span>${esc(shardName(shard))}<b>조각 +1　${shardCount(shard)} / ${recipe}</b></span></span>`:''}</span>`
 }
 function prizeTag(tag){
@@ -2755,7 +2774,7 @@ function readCard(i){
   const owned=reward?run.roster.find(a=>a.idx===c.idx):c;
   
   const shard=reward&&run.added[i][2];
-  panel.innerHTML=`<div class="line">${type(c)}<b>${c.name}</b><small style="color:${skillColor[c.r]}">${roleName(c)}</small>${compactStats(owned,!reward)}${count}</div><p>${esc(cardFlavor(c))+(shard?'　·　'+esc(shardName(shard))+' 조각 +1':'')}</p>`
+  panel.innerHTML=`<div class="line">${type(c)}<b>${c.name}</b><small style="color:${skillColor[c.r]}">${roleName(c)}</small>${compactStats({...c,copies:owned.copies},!reward)}${count}</div><p>${esc(cardFlavor(c))+(shard?'　·　'+esc(shardName(shard))+' 조각 +1':'')}</p>`
  }else panel.innerHTML='<div class="line"><b>어떤 카드부터 열어 볼까?</b>'+count+'</div><p>원하는 순서대로 한 장씩 눌러 줘.</p>';
  if(opening.rematch&&!complete){
   button.dataset.cmd='turnAll';
@@ -2774,7 +2793,7 @@ function finishPack(){
  if(reward){delete run.reveal;finishLoot()}else partnerMenu(true)
 }
 function resumePack(){
- showPack(run.reveal.cards.map(([idx,title])=>title?{...heroes[idx],title}:heroes[idx]),true)
+ showPack(run.reveal.cards.map(([idx,title])=>cardEdition(idx,title)),true)
 }
 
 function roleName(c){return ['공격형','방어형','회복형'][c.r]}
@@ -3023,12 +3042,12 @@ function unseal(){
 function joinCard(c){
  const old=run.roster.find(x=>x.idx===c.idx);
  if(old){
-  if(c.title)old.title=c.title;
+  if(c.title)equipEdition(old,c.title);
   if(rankOf(old)>=rankCap)return [c.idx,'조각',addShard(c)];
   old.copies=rankOf(old);
   return [c.idx,'승급!']
  }
- run.roster.push({...c});run.vitals[c.idx]=hpMax();
+ run.roster.push({...cardEdition(c.idx,c.title)});run.vitals[c.idx]=hpMax();
  return [c.idx,'NEW!']
 }
 function grant(cards){
@@ -3071,13 +3090,14 @@ function defeat(){
  consumePerk();
  if(c.title)album.add(c.title);else seen.add(c.idx);
  const [idx,tag,shard]=joinCard(c);
- run.loss={idx,tag,shard};run.pos=first;run.phase='fail';
+ run.loss={idx,tag,shard,title:c.title||''};run.pos=first;run.phase='fail';
  delete run.reviewed;delete run.raid;revive();save()
 }
 function result(fresh=false){
  // Old saves on the defeat screen have already recorded the loss, but no card.
  if(!run.loss)defeat();
- const c=run.party.find(c=>c.idx===run.loss.idx);
+ const owned=run.party.find(c=>c.idx===run.loss.idx);
+ const c={...cardEdition(owned.idx,run.loss.title??owned.title),copies:owned.copies};
  show('fail',`<section class="recovery">
  <div class="heading"><div class="eyebrow">${roundOf()}라운드</div><h2>전원 기절…</h2></div>
  <div class="focusCard ${c.title?'jack':''}" style="--tone:${c.title?'#ffcf4f':hues[c.t]}">${bigFace(c,c,run.loss.tag,false,run.loss.shard)}</div>
@@ -3310,33 +3330,33 @@ function skillCutIn(field,actor,quote,enemy=false){
 // The edition ID follows the equipped card (including old saves and forged cards).
 // Each scene is a pure drawing pass. castScene owns the clock and the single gameplay hit.
 const editionFX={
- '서핑 가리냐':['surf','29caff','bcfffa','0753ac'],
- '흐르는 강물에 올라탄 매':['hawk','ff9e51','fff5be','954c57'],
- '웅니 말차':['tambourine','ff80b4','ffef96','963580'],
- '톰도독놈':['heist','be95ff','ffe077','4c2b94'],
- '도사 요치':['cloud','44f7ea','fffcca','146589'],
- '취미광인 요치':['fishing','73e7fa','ffba67','17669c'],
- '여신 히비':['pearl','ff9fd7','fff4ab','933887'],
- '송달시네마':['cinema','ff4e63','ffdc6a','871734'],
- '감량에 성공한 뒹굴이':['medal','ffbb32','fff4a7','bc491b'],
- '영등포 장다아':['flash','fff1dc','ff9add','8c3a7f'],
- '돌싱킬러 동글':['stone','ff6796','ffc5bd','832754'],
- '쩝쩝박사 홍차':['feast','ff8039','fff399','ad3419'],
- '메리다 홍차':['arrows','ff9341','ffef93','9b3122'],
- '죠씨타임':['camera','ffc869','76f2fb','80442e'],
- '설날일보':['press','ffe8b3','8dcaff','354277'],
- '등대지기 설날':['beacon','6ccfff','fff694','244886'],
- '오지콤 세린':['portrait','fcb189','ffeabe','92404c'],
- '심연의 여름':['abyss','b880ff','4fffd8','462275'],
- '린도인 뱅':['curry','ff9e20','ffff86','a53919'],
- '윈터이즈커밍':['frost','61cfff','ecffff','3747ba'],
- '전직 11년차 스트릿 댄서 똥식':['dance','ffac29','8efeff','94275e'],
- '밍사노바':['rose','ff4773','fff6a4','9b1646'],
- '퀸 리도':['crown','ffcd43','ff9aeb','8b428a'],
- '버퍼링 희야':['buffer','ffa132','fff29d','9f411e'],
- '컴공학개론 희야':['chip','38ffcf','9aeaff','005174'],
- '로맨스광인 갈비':['novel','ff699c','ffefc9','a52e5e'],
- '칸코쿠 블루칼라 보짱':['steel','68bdfd','ffdd47','173d83']
+ '서핑 가리냐':['surf','29caff','bcfffa','0753ac','protect'],
+ '흐르는 강물에 올라탄 매':['hawk','ff9e51','fff5be','954c57','protect'],
+ '웅니 말차':['tambourine','ff80b4','ffef96','963580','recover'],
+ '톰도독놈':['heist','be95ff','ffe077','4c2b94','protect'],
+ '도사 요치':['cloud','44f7ea','fffcca','146589','recover'],
+ '취미광인 요치':['fishing','73e7fa','ffba67','17669c','recover'],
+ '여신 히비':['pearl','ff9fd7','fff4ab','933887','offense'],
+ '송달시네마':['cinema','ff4e63','ffdc6a','871734','offense'],
+ '감량에 성공한 뒹굴이':['medal','ffbb32','fff4a7','bc491b','protect'],
+ '영등포 장다아':['flash','fff1dc','ff9add','8c3a7f','offense'],
+ '돌싱킬러 동글':['stone','ff6796','ffc5bd','832754','protect'],
+ '쩝쩝박사 홍차':['feast','ff8039','fff399','ad3419','recover'],
+ '메리다 홍차':['arrows','ff9341','ffef93','9b3122','volley'],
+ '죠씨타임':['camera','ffc869','76f2fb','80442e','protect'],
+ '설날일보':['press','ffe8b3','8dcaff','354277','protect'],
+ '등대지기 설날':['beacon','6ccfff','fff694','244886','protect'],
+ '오지콤 세린':['portrait','fcb189','ffeabe','92404c','recover'],
+ '심연의 여름':['abyss','b880ff','4fffd8','462275','recover'],
+ '린도인 뱅':['curry','ff9e20','ffff86','a53919','offense'],
+ '윈터이즈커밍':['frost','61cfff','ecffff','3747ba','protect'],
+ '전직 11년차 스트릿 댄서 똥식':['dance','ffac29','8efeff','94275e','offense'],
+ '밍사노바':['rose','ff4773','fff6a4','9b1646','recover'],
+ '퀸 리도':['crown','ffcd43','ff9aeb','8b428a','offense'],
+ '버퍼링 희야':['buffer','ffa132','fff29d','9f411e','protect'],
+ '컴공학개론 희야':['chip','38ffcf','9aeaff','005174','protect'],
+ '로맨스광인 갈비':['novel','ff699c','ffefc9','a52e5e','offense'],
+ '칸코쿠 블루칼라 보짱':['steel','68bdfd','ffdd47','173d83','protect']
 };
 const glyphs26={
  star:'M0 -1 .26 -.35 .97 -.3 .42 .12 .59 .83 0 .47 -.59 .83 -.42 .12 -.97 -.3 -.26 -.35Z',
@@ -3356,9 +3376,10 @@ const glyphs26={
 const runePaths=new Map();
 function editionScene(v,theme){
  const {g,surface,origin:o,target:b,trails,phase,sat,ease,tau,path,glow,streak,gem,plus,support,heal}=v;
- const [id,main,rim,deep]=theme,C='#'+main,L='#'+rim,D='#'+deep,W='#fffbea',K='#221533';
+ const [id,main,rim,deep,motif]=theme,C='#'+main,L='#'+rim,D='#'+deep,W='#fffbea',K='#221533';
  const {sin,cos,PI,atan2,hypot}=Math,dir=o.x>400?-1:1,ox=o.x,oy=o.y;
- const X=b.x,Y=b.y;
+ // A changed role keeps the illustration, but offensive finishes aim at the enemy.
+ const X=support?400:b.x,Y=support?435:b.y;
  const plenty=trails.length>15;
  surface.dataset.edition=id;
  const fade=(t,a,k,h,end)=>phase(t,a,k)*(1-phase(t,h,end));
@@ -3439,7 +3460,7 @@ function editionScene(v,theme){
  }
  let whistles=0;
  function volley(t){
-  const aim=atan2(286-oy,400-ox),pull=.5+.5*cos((t-.145)*tau/.108);
+  const aim=atan2(Y-oy,X-ox),pull=.5+.5*cos((t-.145)*tau/.108);
   local(ox,oy,aim,1,fade(t,.05,.15,.42,.57),()=>{
    glow(0,0,104,C);
    for(const c of [K,'#ffa430',W]){
@@ -3454,14 +3475,38 @@ function editionScene(v,theme){
    const k=(t-.16-i*.108)/.284;
    if(k<=0)continue;
    if(whistles<=i){whistles=i+1;beep(1560+i*155,.115,190)}
-   const end={x:[168,636,400][i],y:[352,353,257][i]};
+   const end=support?{x:[168,636,400][i],y:[352,353,257][i]}:
+    {x:X+[-39,39,0][i],y:Y+[15,8,-19][i]};
+   const bend=[-104,104,0][i];
+   if(!support){
+    const last=i===2,delta=phase(k,1,2.05),size=last?1.35:1.05;
+    if(k<2.05)local(0,0,0,1,1-phase(k,1.25,2.05),()=>{
+     const [u,w,a]=trace(o,end,k,bend,last?38:22,last?'#ff591d':'#ffbe34',.59);
+     const offset=61*size*ease(k*4);
+     glow(u,w,last?76:48,'#ff8d27');
+     arrow(u-cos(a)*offset,w-sin(a)*offset,a+(k>1?.055*sin(delta*36)*(1-delta):0),size)
+    });
+    if(delta>0&&delta<1){
+     const r=last?205:118;
+     puff(end.x,end.y,delta,r,'boltLight',last?18:10);
+     local(end.x,end.y,i*.56,1,1-delta,()=>{
+      const spike=sin(PI*phase(delta,0,.61));
+      for(let j=0;j<8;j++)local(0,0,j*PI/4,1,1,()=>{
+       path([[-9,8],[0,19+r*spike*(j%2?.42:.79)],[9,8]],j%2?L:C)
+      });
+      shine(0,0,(last?75:49)*spike)
+     })
+    }
+    continue
+   }
    if(k<1.48)local(0,0,0,1,1-phase(k,.91,1.42),()=>{
     const [u,w,a]=trace(o,end,k,(i-1)*66,28,i===2?'#ff7b35':'#ffba45');
     glow(u,w,68,'#ff8836');arrow(u,w,a,1.12)
    });
    const h=phase(k,1,2.02);
    if(h>0&&h<1){
-    puff(end.x,end.y,h,134,'heart',14);
+    puff(end.x,end.y,h,134,heal?'heart':'crest',14);
+    if(!heal)continue;
     local(end.x,end.y,0,1,1-h,()=>{
      for(let j=-2;j<=2;j++){const yy=460*ease(h)*(1-.18*Math.abs(j));streak(0,0,j*94*h,yy,6,'#83ffb27a');plus(j*94*h,yy,12,'#8fffb0')}
     })
@@ -3469,7 +3514,6 @@ function editionScene(v,theme){
   }
  }
  function recover(t,k){
-  if(id==='arrows')return volley(t);
   const a=fade(t,.105,.22,.61,.86),z=ease(k*2),u=ox+(400-ox)*z,w=oy+(423-oy)*z;
   if(id==='cloud'){
    for(let i=0;i<5;i++){
@@ -3866,6 +3910,7 @@ function editionScene(v,theme){
    })
   }
  }
+ const motifDraw={recover,protect,offense,volley}[motif];
  return t=>{
   g.save();g.lineJoin='round';g.lineCap='round';
   const k=phase(t,.11,.64);
@@ -3879,7 +3924,15 @@ function editionScene(v,theme){
    })
   }
   if(t>=.08){
-   if(heal)recover(t,k);else if(support)protect(t,k);else offense(t,k);
+   motifDraw(t,k);
+   if(!support&&motif!=='offense'&&motif!=='volley'){
+    const p=phase(t,.235,.46);
+    if(p>0&&p<1){
+     const [u,w,angle]=trace(o,b,p,dir*48,32);
+     icon('boltLight',u,w,36,L,angle+PI/2,D);shine(u,w,15)
+    }
+    puff(b.x,b.y,phase(t,.46,.92),231,'boltLight',22)
+   }
    if(support)receive(t)
   }
   g.restore()
@@ -4097,6 +4150,8 @@ async function castScene(field,units,pi,actor,impact){
   g.restore()
  }
  const edition=theme&&editionScene({g,surface,origin,target,trails,phase,sat,ease,tau,path,glow,streak,gem,plus,support,heal},theme);
+ // The third arrow lands at .16 + 2 * .108 + .284. This remains one skill.
+ const impactAt=support?.68:theme?.[0]==='arrows'?.66:.46;
  let hit=false;
  function strike(){
   if(hit)return;
@@ -4117,7 +4172,7 @@ async function castScene(field,units,pi,actor,impact){
    g.fillStyle=support?'#0d14363e':'#17073661';g.fillRect(0,0,800,840);
    if(edition)edition(t);
    else{gather(t);if(support)supportWave(t);else beam(t)}
-   if(t>=(support?.68:.46))strike();
+   if(t>=impactAt)strike();
    g.restore()
   },surface)
  }finally{
@@ -5174,7 +5229,7 @@ function dexDetail(i,crafted=false){
 
   action=`<div class="forgeLine">${shardIcon()}<b>${n} / ${recipe}</b>${btn('forge-'+i,!ready?'맵에서 제작 가능':'네임드 제작','primary',n<recipe||!ready?'disabled':'')}</div>`
  }
- if(known&&owned&&ready&&!equipped&&c.title)action+=btn('equip-'+i,'이 모습으로 출전','primary equipNamed');
+ if(known&&owned&&ready&&!equipped)action+=btn('equip-'+i,c.title?'이 모습으로 출전':'일반 카드로 출전','primary equipNamed');
  popup(crafted?'네임드 획득!':shardView?'네임드 조각':'카드 상세',`<div class="dexFocus ${c.title?'foil':''} ${crafted?'forged':''}" style="--tint:${hues[c.t]}">
  <div class="dexHero ${known?'':'masked'}">${pic(known?fullSprite(c):sprite(c))}${known?'':'<i>?</i>'}</div>
  <div class="dexMeta">${type(c)}${known?grade:''}</div><h3>${esc(shardView?c.name:cardName(c))}</h3>
@@ -5184,9 +5239,9 @@ function dexDetail(i,crafted=false){
 }
 function wearNamed(i){
  const c=catalogue[i];
- if(!c?.title||!discovered(c)||run?.phase!=='map')return;
+ if(!c||!discovered(c)||run?.phase!=='map')return;
  const owned=run.roster.find(x=>x.idx===c.idx);if(!owned)return;
- owned.title=c.title;save();modal.close();map()
+ equipEdition(owned,c.title);save();modal.close();map()
 }
 function forgeNamed(i){
  const c=catalogue[i];
@@ -5195,7 +5250,7 @@ function forgeNamed(i){
  fragments[c.title]-=recipe;
  forged[c.title]=(forged[c.title]||0)+1;
  // A new edition can be unlocked even if the shared character is capped.
- if(old&&rankOf(old)>=rankCap)old.title=c.title;
+ if(old&&rankOf(old)>=rankCap)equipEdition(old,c.title);
  else joinCard(c);
  album.add(c.title);save();beep(610,.38,1720);
  map();dexDetail(i,true)
