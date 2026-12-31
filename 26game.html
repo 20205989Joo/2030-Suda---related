@@ -1127,6 +1127,9 @@ dialog.dexModal[open]{display:flex;flex-direction:column;max-height:91svh;height
 .cutSpeech.rapidEcho b:nth-child(2n):before{background:#ceffe8}
 .cutSpeech.rapidEcho b:nth-child(5n):before{background:#ffe882;border-color:#ff9944}
 
+.cutSpeech b{white-space:pre-line}
+.cutSpeech.extraLong b{font-size:clamp(12px,3.95cqw,18px);line-height:1.26;max-width:93%;padding:.48em .65em}
+
 </style>
 <canvas id="sky" aria-hidden="true"></canvas><div id="spark" aria-hidden="true"></div>
 <div id="game"><header></header><main></main></div>
@@ -1514,8 +1517,8 @@ function ico(name){
 
 const floors=['부산벙즈','혹시 콩이 문제인걸까','모자라지만 착한 친구들','모자라고 예민한 친구들','올해의 알파이자 오메가'];
 const foes=[
- ["개굴","내 벙!!!!!!","frog","#74c78a",1,95,52,10,"술김에 선넘다가 자진 강퇴"],
- ["양이","나 스듀방 만들고싶다고 까꽈꽈꼮","cat","#eb99c6",1,244,68,12,"홧김에 보룸에서 완장뒷담.."],
+ ["개굴","[이미 자숙탈퇴중인 멤버입니다]","frog","#74c78a",1,95,52,10,"술김에 선넘다가 자진 강퇴한 안타까운 노망 올드비"],
+ ["양이","뇌 한 번 비우러 가볼게요!!","cat","#eb99c6",1,244,68,12,"홧김에 보룸에서 완장뒷담.. 나 스듀방 만들고싶다고 까꽈꽈꼮"],
  ["꿀콩","제가 그냥 바람이 나가지고 이혼을 하게 됬는데여 저 돈도없서여","bear","#efad57",2,262,69,13,"(작성중)"],
  ["콩","여자는 폐경이 오고나ㅁ[관리자가 메시지를 지웠습니다]","imp","#69cbab",2,171,82,14,"(작성중)"],
  ["검은콩","ㅋㅋ 네~ 걍 제가 나갈게요~","bat","#7774bd",2,80,89,16,"암튼 내가 옳아서 글삭튀한 멤버입니다"],
@@ -1523,7 +1526,7 @@ const foes=[
  ["신우","커피 좋아하세요 저는 좋아해요 네","owl","#d69363",3,171,98,16,"진짜 친구가 만들고싶었던 안타까운 아이"],
  ["김춘식","","fox","#fa8756",3,262,104,18,"김촌식님 너무 멋있네요 번호좀 주실래요? (춘식이 가성)"],
  ["레라리","왜 도대체 낫 이해 오케이???!!!?!","bunny","#ff83ac",4,262,102,18,"왜 내 첫 벙 얘기 같이 안해주냐 불편하다 꺼ㅏ까꽈꽈꼬"],
- ["냐모","비벙인거 아는데 나 불편했다고 처리해달라고 완장들아 꽊까꼬까","cat","#bc8af8",4,171,113,18,"뉴비가 터뜨릴 수 있던 최대의 벙류탄 자폭"],
+ ["냐모","불편사항 한가지만 더 말씀드려도 될까요..!","cat","#bc8af8",4,171,113,18,"비벙인거 아는데 나 불편했다고 좀 처리해달라고 완장들아 꽊까꼬까"],
  ["대화고파","더욱이 여긴 내향인이라는 조건의 방이잖아요","moth","#93acdb",4,80,122,20,"고픈게 정말 대화가 맞았을것인가"],
  ["포덕","나는.. 읽기 쉬운 마음이야..","lord","#f44288",5,171,243,20,"(작성중)"]
 ].map(([name,q,pet,color,f,x,hp,atk,desc],idx)=>({name,q,pet,color,f,x,hp,atk,desc,y:273-(f-1)*57,idx:idx+50,evil:true}));
@@ -1982,7 +1985,7 @@ heroes=[
   "t": 5,
   "choices": [
    "업무에 참고하시기 바랍니다",
-   "고소합니다"
+   "?\n\n고소합니다"
   ]
  },
  {
@@ -2011,11 +2014,7 @@ heroes=[
   ],
   "desc": "감춰둔 욕망의 항아리를 들여다 본 사람들마다 학을 뗀다는 소문이 들려온다",
   "idx": 21,
-  "t": 5,
-  "choices": [
-   "[메세지가 삭제되었습니다]",
-   "야간임"
-  ]
+  "t": 5
  },
  {
   "name": "뱅",
@@ -2027,11 +2026,7 @@ heroes=[
   ],
   "desc": "반은 일에 미치고 반은 락에 미친자",
   "idx": 22,
-  "t": 5,
-  "choices": [
-   "나락도 락이다",
-   "인도 생각보다 갈만합니다"
-  ]
+  "t": 5
  },
  {
   "name": "겨울",
@@ -2196,7 +2191,7 @@ heroes=[
  {
   "name": "무치",
   "q": "저 도망쳐야겠어요",
-  "r": 2,
+  "r": 1,
   "pet": "bear",
   "rare": [],
   "desc": "동면에 든 듯 하다",
@@ -2213,7 +2208,7 @@ heroes=[
   "r": 1,
   "pet": "otter",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "현실카페타이쿤이 힘들어 실종됨",
   "idx": 34,
   "t": 8
  },
@@ -2294,7 +2289,12 @@ heroes=[
   "t": 8,
   "choices": [
    "근데 동글햄은 두상이 이뿌니까 갠찬아ㅏ여",
-   "점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애."
+   "점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애. 점심 나가서 먹을거같애.",
+   "난...독기 가득하다.. 그래서 난.. 독기띠다...🐰 난...독기 가득하다.. 그래서 난.. 독기띠다...🐰 난...독기 가득하다.. 그래서 난.. 독기띠다...🐰 난...독기 가득하다.. 그래서 난.. 독기띠다...🐰",
+   "이렇게 놓으면 보기😏가 안좋잖아요😑가능~한🤣🍒🌶빨간색이🍅🍎한번☝️해봐요🧓가능~한!아니!🤬누가 말 따라해라 했나!!🤦♀️ 그냥🤔이렇게 놓으면 보기😏가 안좋잖아요😑가능~한🤣🍒🌶빨간색이🍅🍎한번☝️해봐요🧓가능~한!👨🍳아니!🤬누가z 말 따라해라 했나!!🤦♀️ 그냥🤔이렇게 놓으면 보기😏가 안좋잖아요😑가능~한🤣🍒🌶빨간색이🍅🍎한번☝️해봐요🧓가능~한!👨🍳아니!🤬누가 말 따라해라 했나!!🤦♀️",
+   "어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥? ఠࡇఠ 어엥?",
+   "ฅʕ•ﻌ•ʔฅ바니바니바니바니ฅʕ•ﻌ•ʔฅ (ง˙∇˙)ว당근당근(ง˙∇˙)วฅʕ•ﻌ•ʔฅ바니바니바니바니ฅʕ•ﻌ•ʔฅ (ง˙∇˙)ว당근당근(ง˙∇˙)วฅʕ•ﻌ•ʔฅ바니바니바니바니ฅʕ•ﻌ•ʔฅ (ง˙∇˙)ว당근당근(ง˙∇˙)ว",
+   "이얏호! 신난다💃🕺 훌라😉훌라💨 허리를👯♂️ 돌려~🤹♀️ 이얏호! 신난다💃🕺 훌라😉훌라💨 허리를👯♂️ 돌려~🤹♀️ 이얏호! 신난다💃🕺 훌라😉훌라💨 허리를👯♂️ 돌려~🤹♀️ 이얏호! 신난다💃🕺 훌라😉훌라💨 허리를👯♂️ 돌려~🤹♀️ 이얏호! 신난다💃🕺 훌라😉훌라💨 허리를👯♂️ 돌려~🤹♀️"
   ]
  },
  {
@@ -2329,7 +2329,7 @@ heroes=[
  {
   "name": "백수",
   "q": "ㅋㅋ",
-  "r": 1,
+  "r": 0,
   "pet": "dog",
   "rare": [],
   "desc": "(작성중)",
@@ -2344,10 +2344,10 @@ heroes=[
  {
   "name": "쭌식",
   "q": "내일은 출근안할게요",
-  "r": 0,
+  "r": 1,
   "pet": "fox",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "적응시간이 있었을 뿐 편안한 자리를 찾은 준-비행타입",
   "idx": 45,
   "t": 10,
   "choices": [
@@ -2358,7 +2358,7 @@ heroes=[
  {
   "name": "냉상",
   "q": "어솨솨",
-  "r": 2,
+  "r": 0,
   "pet": "otter",
   "rare": [],
   "desc": "올해는 드디어 벙에 나왔다",
@@ -2421,7 +2421,7 @@ heroes=[
  {
   "name": "아이언",
   "q": "나만 알려쥬라 영업비밀",
-  "r": 1,
+  "r": 2,
   "pet": "bear",
   "rare": [],
   "desc": "(작성중)",
@@ -2431,10 +2431,10 @@ heroes=[
  {
   "name": "아오리",
   "q": "형아",
-  "r": 2,
+  "r": 0,
   "pet": "duck",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "훨씬 더 편안한 티키타카가 자리잡은 신흥 공주",
   "idx": 52,
   "t": 2,
   "choices": [
@@ -2445,7 +2445,7 @@ heroes=[
  },
  {
   "name": "보짱",
-  "q": "(작성중)",
+  "q": "일본 요리는 다 노맛이야 한식 먹어",
   "r": 1,
   "pet": "bear",
   "rare": [
@@ -2457,13 +2457,21 @@ heroes=[
  },
  {
   "name": "서류야",
-  "q": "(작성중)",
+  "q": "traveler라 하니까 ASME traveler 같네요 ㅋㅋㅋㅋ 제조사 실무자들 영혼수확기",
   "r": 0,
   "pet": "cat",
   "rare": [],
   "desc": "(작성중)",
   "idx": 54,
-  "t": 1
+  "t": 1,
+  "choices": [
+   "traveler라 하니까 ASME traveler 같네요 ㅋㅋㅋㅋ 제조사 실무자들 영혼수확기",
+   "하지만 서류에 사인할 때는 18.Oct.'26 아니면 불편...",
+   "라인QC는 사실상 그냥 수행자라 기술직 입사 같은 개념이긴한데 그래도 대감집 머슴인데 맘에들면 갈만하죠",
+   "또 검사가야하는데 너무 귀찮다 고객쪽 TPI 같이가면 괜히 까다로워지는데 제발 OFF 좀",
+   "Authorized Manager Help",
+   "근데 뭐 접점생긴 초기단계에는 과투자해서 좋은거 본적 없긴 함 시간이든 물건이든"
+  ]
  },
  {
   "name": "단비",
@@ -2497,13 +2505,19 @@ heroes=[
  },
  {
   "name": "끕식",
-  "q": "(작성중)",
+  "q": "난 이방의 공주를 담당하는 아린이야",
   "r": 2,
   "pet": "flower",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "올해 좀 더 깨발랄해진 올드비",
   "idx": 58,
-  "t": 7
+  "t": 7,
+  "choices": [
+   "난 이방의 공주를 담당하는 아린이야",
+   "공주 등장!",
+   "난 아주 유우명한 맛잘알이자 급식체야",
+   "뭐래 내꺼임"
+  ]
  }
 ];
 const packs=[
@@ -2547,8 +2561,11 @@ function redrawOffer(){
 
 const raidMode=true;
 const namedFlavors={
+ "서핑 가리냐": "sup dudes",
  "톰도독놈": "훔친 것은 월급이 아닙니다",
  "여신 히비": "히멘",
+ "송달시네마": "앱솔루트 시네마.",
+ "감량에 성공한 뒹굴이": "마운자로만으로 이뤄진 것은 아닐겁니다",
  "돌싱킬러 동글": "잊혀진 전설입니다",
  "메리다 홍차": "순전히 비스킷의 사심으로 만든 네임드입니다",
  "죠씨타임": "나날이 발전하는 음식사진",
@@ -2562,6 +2579,9 @@ const namedFlavors={
  "로맨스광인 갈비": "요약불가"
 };
 const battleLines={
+ "서핑 가리냐": [
+  "내가 서핑이 목적이겠니 아님 여성이 목적이겠니 당연히 여성이지"
+ ],
  "흐르는 강물에 올라탄 매": [
   "그것이.. 낭만이니까",
   "물불칼벙 모집합니다"
@@ -2584,6 +2604,11 @@ const battleLines={
  "송달시네마": [
   "영화볼사람~"
  ],
+ "감량에 성공한 뒹굴이": [
+  "아무튼 다이어트 성공☆",
+  "아 전 주말엔식단안해요",
+  "나헬스장좀 골라주면안댐?ㅋㅋㅋㅋ"
+ ],
  "영등포 장다아": [
   "나는 원래부터 진짜 공주엿어"
  ],
@@ -2605,6 +2630,10 @@ const battleLines={
   "칠리에 찍어먹어도 마싯서요",
   "벌나무즙 다버림 ㅠ"
  ],
+ "죠씨타임": [
+  "\"(야밤의 음식사진)\"",
+  "\"(유죄 급의 야식사진)\""
+ ],
  "설날일보": [
   "속보)"
  ],
@@ -2620,11 +2649,16 @@ const battleLines={
  ],
  "린도인 뱅": [
   "송달아 인도카레에 빠뜨린다 진짜",
-  "누가 나 인도가냐고 놀리냐.."
+  "누가 나 인도가냐고 놀리냐..",
+  "인도 생각보다 갈만합니다"
  ],
  "전직 11년차 스트릿 댄서 똥식": [
   "난 내 전공과 전직 댄서의 경험을 살려 구애의 춤을 춰줄수있어",
   "전직 댄서의 눈으로 심사해줄게"
+ ],
+ "밍사노바": [
+  "밍사노바는아닙니다",
+  "플러팅몬합니다.."
  ],
  "퀸 리도": [
   "신분: 퀸인지 킹인지 구별 안되는 별다방 인간",
@@ -2632,7 +2666,11 @@ const battleLines={
  ],
  "버퍼링 희야": [
   "에.. 아니.. 어..",
-  "오케이 포기합니다"
+  "오케이 포기합니다",
+  "어.... 에오!!!!",
+  "아.... 아....아.....아..... 넹 좋아여",
+  "어...그...어...네...했죠...",
+  "어...그...음...어렵네요"
  ],
  "로맨스광인 갈비": [
   "사랑의 마법 발동♡♡ 서로가 사랑하게 되리리링링 링링링 풍캉챠캉차☆",
@@ -2641,12 +2679,7 @@ const battleLines={
   "아흐응~♥︎ 너무좋아 다들 챠근챠근 저 설레게 해주세요♡♡♡♡",
   "아헤응으응응 증마아으을 아 설레♡♡♡♡♡♡♡♡ 잠 못자겠드아ㅏㅏㅏㅏ"
  ],
- "개굴": [
-  "내 벙!!!!!!",
-  "다른 곳 알아봐야지"
- ],
  "양이": [
-  "나 스듀방 만들고싶다고 까꽈꽈꼮",
   "뇌 한 번 비우러 가볼게요!!",
   "다들 다 자연스럽게 해내는데 왜 저는 스무스하게 못 할까요",
   "누워서 쇼츠만 보는데 머릿 속이 비워지지가 않아요",
@@ -2680,6 +2713,11 @@ const battleLines={
   "고민상담 인데 혹시 가능하신분계신가해서요",
   "늦게 올려서 죄송해요 다른거 하다가 시간이 너무 지났네요..;;"
  ],
+ "냐모": [
+  "불편사항 한가지만 더 말씀드려도 될까요..!",
+  "이런 부분도 좀 불쾌했었습니다~",
+  "쌍은 하진 않으셨습니다~"
+ ],
  "대화고파": [
   "더욱이 여긴 내향인이라는 조건의 방이잖아요",
   "대화를 통해 자연치료가 된다고 믿는 놈이라",
@@ -2702,10 +2740,15 @@ const battleLines={
  ]
 };
 const namedRoles={
+ "서핑 가리냐": 0,
+ "흐르는 강물에 올라탄 매": 2,
  "톰도독놈": 0,
  "여신 히비": 2,
+ "송달시네마": 1,
+ "감량에 성공한 뒹굴이": 2,
  "돌싱킬러 동글": 0,
  "메리다 홍차": 0,
+ "죠씨타임": 0,
  "설날일보": 1,
  "등대지기 설날": 2,
  "린도인 뱅": 0,
@@ -2715,7 +2758,14 @@ const namedRoles={
 function formatLine(s){
  return s.replace(/\[?(?:(?:(?:관리자|운영자|방장|부방장)(?:가|이|에\s*의해)\s*(?:메[시세]지(?:가|를)?\s*)?|메[시세]지(?:가|를)?\s*(?:(?:관리자|운영자|방장|부방장)에\s*의해\s*)?)(?:삭제\s*(?:되었습니다|됐습니다|하였습니다|했습니다|됨)|지웠습니다|지워졌습니다|가렸습니다|가려졌습니다|가린\s*메[시세]지입니다)|삭제된\s*메[시세]지(?:입니다)?)[.!]?\]?/g,match=>'['+match.replace(/^\[|\]$/g,'')+']')
 }
-function battleLine(c){
+// Only the live fight changes dialogue. Keep the original lines for the dex.
+const sangCalls=['상렬아!!','상렬아...','상렬아~~','상렬아..!!!!','아니 상렬아..','상렬아?!','상렬아ㅠㅠ','야 상렬아!!!','상렬아 제발...','상렬아아아아!!!!','상렬아~?','아니 근데 상렬아...'];
+let lastSangCall='';
+function battleLine(c,opponent){
+ if(opponent?.evil&&opponent.name==='지지상렬'){
+  lastSangCall=pick(sangCalls.filter(line=>line!==lastSangCall));
+  return lastSangCall
+ }
  const pool=battleLines[c.title||(c.evil?c.name:'')]||c.choices;
  return formatLine(pool?.length?pick(pool):c.q)
 }
@@ -3581,6 +3631,7 @@ function skillCutIn(field,actor,quote,enemy=false){
    echoes=phrases.map(t=>{const b=document.createElement('b');b.textContent=t;b.style.opacity='0';caption.append(b);return b})
   }else{
    if(Array.from(quote).length>48)caption.classList.add('recipeLine');
+   if(Array.from(quote).length>180)caption.classList.add('extraLong');
    const words=document.createElement('b');words.textContent=quote;caption.append(words)
   }
   layer.append(caption)
@@ -4256,7 +4307,7 @@ async function castScene(field,units,pi,actor,impact){
  const allies=units.map(unitBox),boss=unitBox(field.querySelector('.bigBoss'),-1);
  const origin=allies[pi],target=boss;
  const livingPos=allies.filter(p=>health(run.party[p.i])>0);
- const lineText=battleLine(actor);
+ const lineText=battleLine(actor,foes[run.pos]);
  const quote=['(엄지척이모티콘)','(따봉이모티콘)'].includes(lineText)?'👍':lineText;
  const tint=heal?'#5dfdb0':support?'#69dfff':'#ffc456';
  const light=heal?'#f7ffaf':support?'#dafeff':'#fff9cc';
@@ -4489,7 +4540,7 @@ async function meteorStorm(field,units,boss,impact){
  const surface=canvas(800,840),g=surface.getContext('2d');
  surface.className='castCanvas';surface.dataset.cast='boss';
  const speech=document.createElement('div');
- const line=battleLine(boss);
+ const line=battleLine(boss,boss);
  const letters=typeof Intl.Segmenter==='function'?
   Array.from(new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(line),part=>part.segment):Array.from(line);
  speech.className='stormSpeech'+(letters.length>46?' longLine':'');
