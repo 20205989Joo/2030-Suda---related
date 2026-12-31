@@ -680,12 +680,40 @@ html[data-motion=calm] .cardSpin{transition:none}
 .post26 h2{font-size:clamp(16px,5.65cqw,23px);line-height:1.36;letter-spacing:-.04em;text-wrap:balance;margin:.55em 0 .9em;padding-bottom:.6em;border-bottom:2px dashed #daa571}
 .post26 h2 span{color:#9d4e34;font-size:.8em;letter-spacing:0}
 .date26,.signature26{text-align:right;color:#8f402b;font-weight:900}
-.secret26 h2{font-size:clamp(20px,6.3cqw,26px);color:#fff2c9}
-.allTypes26{position:relative;width:min(83cqw,33svh);aspect-ratio:1;margin:0 auto;background:radial-gradient(closest-side,#873b71,#2f1947 64%,transparent)}
-.allTypes26 span{width:20%;height:100%;position:absolute;top:0;left:40%;transform:rotate(var(--a))}
+.secret26{--shine:#ffda70;--halo:#813952;--accent:#3d3069;gap:10px;position:relative;isolation:isolate;background:linear-gradient(165deg,#292450 0%,#20183f 65%,#191331)}
+.secret26.page2{--shine:#ffab95;--halo:#a32f55;--accent:#502c54}
+.secret26.page3{--shine:#9ceeff;--halo:#305893;--accent:#243a66}
+.secretHeader,.secretNav,.secretTrack{display:flex;align-items:center;justify-content:space-between}
+.secretHeader{color:var(--shine);font-size:clamp(12px,3.8cqw,15px);font-weight:900}
+.secretHeader b{font:900 14px/1.3 ui-monospace,monospace}
+.secretHeader b span{color:#bcb6db}
+.secretTrack{gap:6px}
+.secretTrack i{height:4px;flex:1;border-radius:2px;background:#48416c}
+.secretTrack i.passed{background:#e0d2f5}
+.secretTrack .current{background:var(--shine);box-shadow:0 0 8px var(--shine)}
+.secretPage{--slide:15px;animation:page26 .27s ease-out both}
+.secretPage.reverse{--slide:-15px}
+@keyframes page26{from{opacity:0;transform:translateX(var(--slide))}to{opacity:1;transform:none}}
+.secret26 .allTypes26{position:relative;width:clamp(110px,min(58cqw,23svh),212px);aspect-ratio:1;margin:3px auto 10px;background:radial-gradient(closest-side,var(--halo),#2d194c 74%,transparent)}
+.allTypes26 span{width:18%;height:100%;position:absolute;top:0;left:41%;transform:rotate(var(--a))}
 .allTypes26 span img{width:100%;transform:rotate(calc(-1 * var(--a)))}
-.secretBoss{width:60%;position:absolute;top:20%;left:20%}
-.secret26 blockquote{font-size:19px;color:#fdb9b0;margin:0}.secret26 p{font-size:clamp(14px,4.45cqw,17px);line-height:1.55;text-align:left;word-break:keep-all}.secret26 .gold{font-size:clamp(14px,4.5cqw,18px);margin:4px 0}
+.secretBoss{width:63%;height:63%;position:absolute;top:18.5%;left:18.5%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 3px 0 #160c2f88)}
+.secret26 h2{font-size:clamp(18px,5.9cqw,25px);color:var(--shine);line-height:1.35;letter-spacing:-.04em;text-shadow:0 2px #0e0920;outline:none;text-wrap:balance}
+.secret26 article{margin-top:.9em;border-radius:7px;border:1px solid #8f88bc66;background:#100d27a8;padding:clamp(12px,4.4cqw,19px)}
+.secret26 article p{font-size:clamp(14px,4.48cqw,18px);line-height:1.56;text-align:left;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;letter-spacing:-.022em;color:#fcf7ed}
+.secret26 article p+p{margin-top:.62em}
+.secret26 article .lastQuestion{color:var(--shine);font-weight:900;text-align:center;border-top:1px dashed #9ecffd6b;padding-top:.82em;margin-top:.86em;text-wrap:balance}
+.secretNav{gap:9px;margin-top:2px}
+.secretNav .dark{width:30%;font-size:clamp(14px,4.3cqw,17px);padding-inline:0;min-height:50px}
+.secretNav .primary{flex:1}
+@media(max-height:720px){
+ .secret26 .allTypes26{width:clamp(90px,17svh,128px);margin-block:1px 7px}
+ .secret26 article{margin-top:10px;padding:11px 13px}
+ .secret26 article p{font-size:14px;line-height:1.46}
+ .secret26 article p+p{margin-top:.46em}
+ .secret26 .secretNav button{min-height:44px}
+}
+
 @media(max-height:670px){.rematch,.secret26{gap:7px}.rematch .primary{min-height:44px;font-size:16px}.fort26{height:25svh}}
 
 .focusCard .covered{border-radius:5cqw;visibility:hidden}
@@ -1537,7 +1565,7 @@ const foes=[
  ["개굴","[이미 자숙탈퇴중인 멤버입니다]","frog","#74c78a",1,95,52,10,"술김에 선넘다가 자진 강퇴한 안타까운 노망 올드비"],
  ["양이","뇌 한 번 비우러 가볼게요!!","cat","#eb99c6",1,244,68,12,"홧김에 보룸에서 완장뒷담.. 나 스듀방 만들고싶다고 까꽈꽈꼮"],
  ["꿀콩","제가 그냥 바람이 나가지고 이혼을 하게 됬는데여","bear","#efad57",2,262,69,13,"뇌출혈도 나 바람도 돈주기 싫은것도 나 나 갑자기 채팅이 안되는것도 나"],
- ["콩","여자는 폐경이 오고나ㅁ[관리자가 메시지를 지웠습니다]","imp","#69cbab",2,171,82,14,"(작성중)"],
+ ["콩","여자는 폐경이 오고나ㅁ[관리자가 메시지를 지웠습니다]","imp","#69cbab",2,171,82,14,"깊은 꼰대의 유혹, 환상의 영포티! 뭔가 보여드리겠습니다."],
  ["검은콩","ㅋㅋ 네~ 걍 제가 나갈게요~","bat","#7774bd",2,80,89,16,"암튼 내가 옳아서 글삭튀한 멤버입니다"],
  ["지지상렬","혹시 저 지금 고민 상담 해도 될까요..?","dog","#88a3e6",3,80,85,16,"상렬아!!!!"],
  ["신우","커피 좋아하세요 저는 좋아해요 네","owl","#d69363",3,171,98,16,"진짜 친구가 만들고싶었던 안타까운 아이"],
@@ -1777,6 +1805,7 @@ heroes=[
   "t": 1,
   "choices": [
    "웅니ㅠ",
+   "(이모티콘)",
    "허거덩"
   ]
  },
@@ -2212,7 +2241,7 @@ heroes=[
   "r": 0,
   "pet": "duck",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "보이스룸 지박령 ASMR",
   "idx": 32,
   "t": 11,
   "choices": [
@@ -2336,7 +2365,7 @@ heroes=[
  {
   "name": "베리",
   "q": "롸 보룸 와글와글 하네요",
-  "r": 2,
+  "r": 1,
   "pet": "chick",
   "rare": [],
   "desc": "채팅보다 보이스룸이 울리면 나타나는 존재",
@@ -2350,7 +2379,7 @@ heroes=[
  {
   "name": "빙수",
   "q": "부르셨나요",
-  "r": 1,
+  "r": 2,
   "pet": "otter",
   "rare": [],
   "desc": "공부하는 AI, 빙수비",
@@ -2368,7 +2397,7 @@ heroes=[
   "r": 0,
   "pet": "dog",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "등장 시기를 예측할 수 없는 감초같은 조연",
   "idx": 44,
   "t": 10,
   "choices": [
@@ -2383,7 +2412,7 @@ heroes=[
   "r": 1,
   "pet": "fox",
   "rare": [],
-  "desc": "적응시간이 있었을 뿐 편안한 자리를 찾은 준-비행타입",
+  "desc": "적응시간이 있었을 뿐 편안한 자리를 찾은 뉴비",
   "idx": 45,
   "t": 10,
   "choices": [
@@ -2407,7 +2436,7 @@ heroes=[
   "r": 1,
   "pet": "dog",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "수다방에도 등대지기가 있다면 아마..",
   "idx": 47,
   "t": 11,
   "choices": [
@@ -2485,7 +2514,7 @@ heroes=[
   "r": 1,
   "pet": "bear",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "모두의 복장을 뒤집어놓은 명예한국인",
   "idx": 53,
   "t": 11
  },
@@ -2529,18 +2558,23 @@ heroes=[
  },
  {
   "name": "이이",
-  "q": "(작성중)",
+  "q": "나 지금 회사에요 왜요?",
   "r": 0,
   "pet": "ghost",
   "rare": [],
   "desc": "그녀와 대화하려면 평일 오전이어야 합니다.",
   "idx": 57,
-  "t": 10
+  "t": 10,
+  "choices": [
+   "나 지금 회사에요 왜요?",
+   "나 집가고싶어",
+   "퇴근 3분남"
+  ]
  },
  {
   "name": "끕식",
   "q": "난 이방의 공주를 담당하는 아린이야",
-  "r": 2,
+  "r": 0,
   "pet": "flower",
   "rare": [],
   "desc": "올해 좀 더 깨발랄해진 올드비",
@@ -2605,7 +2639,8 @@ function redrawOffer(){
 
 const raidMode=true;
 const namedFlavors={
- "서핑 가리냐": "sup dudes",
+ "서핑 가리냐": "Sup dudes",
+ "흐르는 강물에 올라탄 매": "모태솔로 상남자",
  "웅니 말차": "웅!",
  "톰도독놈": "훔친 것은 월급이 아닙니다",
  "도사 요치": "당신의 사주풀이, 손바닥 위에 놓듯 훤하게",
@@ -2613,6 +2648,8 @@ const namedFlavors={
  "여신 히비": "히멘",
  "송달시네마": "앱솔루트 시네마.",
  "감량에 성공한 뒹굴이": "마운자로만으로 이뤄진 것은 아닐겁니다",
+ "영등포 장다아": "영숙씨가 보증하는 국산표 공주랍니다",
+ "영등포 불주먹": "승호씨가 자랑하는 순도 100프로 매콤펀치랍니다",
  "돌싱킬러 동글": "잊혀진 전설입니다",
  "쩝쩝박사 홍차": "애정과 재능이 합쳐진 맛잘알 완전체",
  "메리다 홍차": "순전히 비스킷의 사심으로 만든 네임드입니다",
@@ -2622,11 +2659,15 @@ const namedFlavors={
  "오지콤 세린": "니가 아직 어려서 뭘 잘 몰라서 이러는거야(오지콤 자극멘트 8위)",
  "심연의 여름": "대체 디아방에선 무슨 일이 있던걸까요?",
  "린도인 뱅": "Don'd dell me whad do do",
+ "윈터이즈커밍": "유 노 나띵, 현 스노우",
  "전직 11년차 스트릿 댄서 똥식": "이건 첫번째 레슨",
+ "밍사노바": "유의어) 밍자왕",
  "퀸 리도": "Slayyyy 이것이 퀸의 자신감",
+ "버퍼링 희야": "(로딩중)",
  "컴공학개론 희야": "우리 모두는 누군가의 첫사랑이었다",
  "로맨스광인 갈비": "요약불가",
- "율이커": "그를 막으면 큰일이 난다"
+ "율이커": "잡았죠? (아님)",
+ "붕어빵 학살자 율": "SCP-\u003c03 \"붕어빵 괴이\""
 };
 const battleLines={
  "서핑 가리냐": [
@@ -2690,8 +2731,9 @@ const battleLines={
   "거기 마요네즈 살짝 얹어서 오븐에 데워먹으면 마싯서"
  ],
  "메리다 홍차": [
-  "칠리에 찍어먹어도 마싯서요",
-  "벌나무즙 다버림 ㅠ"
+  "이얍!",
+  "얏!",
+  "발사!"
  ],
  "죠씨타임": [
   "\"(야밤의 음식사진)\"",
@@ -3637,7 +3679,7 @@ function resume(){
   case 'loot':return run.reveal?resumePack():finishLoot();
   case 'sealed':case 'piece':return showPiece();
   case 'letter':return openLetter();
-  case 'story':return openStory();
+  case 'story':return openStory(run.storyPage);
   case 'fail':return result();
   default:return map()
  }
@@ -5603,13 +5645,37 @@ function openLetter(){
  </article>
  ${btn('story','이재훈 그는 누구인가 '+ico('go'),'primary')}</section>`)
 }
-function openStory(){
- if(!complete())return;
- run.phase='story';save();
- show('story',`<section class="panel secret26"><div class="eyebrow">★　비밀 도감　★</div><h2>이재훈 그는 누구인가</h2>
- <div class="allTypes26">${plateArt.map((src,i)=>`<span style="--a:${30*i}deg">${pic(src)}</span>`).join('')}${pic(fullSprite(foes[11]),'secretBoss')}</div>
- <strong class="gold">(작성중)</strong>
- ${btn('backmap','최후의 성으로 '+ico('go'),'primary')}</section>`)
+function turnStory(delta){
+ if(mode!=='story'||!run||run.phase!=='story'||!complete())return;
+ const index=run.storyPage+delta;
+ if(secretChapters[index])openStory(index,delta)
+}
+function openStory(index=0,direction=1){
+ if(!run||!complete())return;
+ const page=Number.isInteger(index)&&secretChapters[index]?index:0;
+ run.phase='story';run.storyPage=page;save();
+ const {question,paragraphs}=secretChapters[page],total=secretChapters.length;
+ const last=page===total-1,numeral=n=>String(n).padStart(2,'0');
+ const art=page===0?fullSprite({...foes[11]}):fullSprite(foes[11]);
+ const steps=secretChapters.map((_,i)=>`<i class="${i===page?'current':i<page?'passed':''}"></i>`).join('');
+ const plates=plateArt.map((src,i)=>`<span style="--a:${30*i}deg">${pic(src)}</span>`).join('');
+ const text=paragraphs.map((block,i)=>{
+  if(last&&i===paragraphs.length-1&&i>0)return '<p class="lastQuestion">'+block.map(esc).join('<br>')+'</p>';
+  return block.map(line=>'<p>'+esc(line)+'</p>').join('')
+ }).join('');
+ show('story',`<section class="panel secret26 page${page+1}" aria-label="이재훈 그는 누구인가" data-part="${page+1}">
+ <div class="secretHeader"><span>✦　비밀 도감　·　이재훈</span><b>${numeral(page+1)} <span>/ ${numeral(total)}</span></b></div>
+ <div class="secretTrack" aria-hidden="true">${steps}</div>
+ <div class="secretPage ${direction<0?'reverse':''}" aria-live="polite" aria-atomic="true">
+ <div class="allTypes26" aria-hidden="true">${plates}${pic(art,'secretBoss')}</div>
+ <h2 tabindex="-1">${esc(question)}</h2>
+ <article>${text}</article>
+ </div>
+ <nav class="secretNav" aria-label="비밀 도감 넘기기">
+ ${page>0?btn('storyPrev','‹　이전','dark'):btn('letter','편지','dark')}
+ ${last?btn('backmap','최후의 성으로 '+ico('go'),'primary'):btn('storyNext','다음 '+ico('go'),'primary')}
+ </nav></section>`);
+ $('.secret26 h2').focus({preventScroll:true})
 }
 
 // The lid and chest have the same pivot, so the lock lifts off the front edge.
@@ -5960,6 +6026,8 @@ function command(str){
  case 'pieceNext':if(mode==='piece'&&run.phase==='piece'){if(complete())return openLetter();map()}return;
  case 'letter':return openLetter();
  case 'story':return openStory();
+ case 'storyNext':return turnStory(1);
+ case 'storyPrev':return turnStory(-1);
  case 'fight':if(mode==='map'){
   if(run.reviewed!==run.pos||leaders().filter(c=>health(c)>0).length<Math.min(3,living().length))return partnerMenu(false,true);
   versus()
@@ -5979,8 +6047,11 @@ document.addEventListener('keydown',e=>{
  if(mode==='fight'&&/^[123]$/.test(e.key)){e.preventDefault();return all('.skillButton')[Number(e.key)-1]?.click()}
  let action={home:'pack',reveal:'turn',draft:'partner',partners:'partner'}[mode];
  if(action&&/^[1-9]$/.test(e.key))$('[data-cmd="'+action+'-'+(Number(e.key)-1)+'"]')?.click();
+ if(mode==='story'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+  e.preventDefault();return turnStory(e.key==='ArrowRight'?1:-1)
+ }
  if(e.key==='Enter'&&!e.target.closest('button')){
-  let a={receipt:'receiptDone',reveal:$('.unpack .primary')?.dataset.cmd,sealed:'openRelic',piece:'pieceNext',letter:'story',home:trophyBook.wins?'resume':'open',prize:'unseal',draft:'confirmPartner',partners:'confirmPartner',map:'fight',fail:'retry'}[mode];
+  let a={receipt:'receiptDone',reveal:$('.unpack .primary')?.dataset.cmd,sealed:'openRelic',piece:'pieceNext',letter:'story',story:$('.secret26 .primary')?.dataset.cmd,home:trophyBook.wins?'resume':'open',prize:'unseal',draft:'confirmPartner',partners:'confirmPartner',map:'fight',fail:'retry'}[mode];
   if(a)$('[data-cmd="'+a+'"]')?.click()
  }
 });
@@ -5992,6 +6063,44 @@ $('#spark').innerHTML=Array.from({length:28},()=>`<i style="left:${rnd(100)}%;to
 window.load26(97);
 landscape();home();
 Promise.allSettled(all('#game img').map(img=>img.decode())).then(()=>window.load26(100));
+
+const secretChapters=[
+ {
+  "question": "그는 누구인가?",
+  "paragraphs": [
+   [
+    "그는 경주 이씨 본관을 가진 이재훈이다",
+    "그는 약 백팔십오센치미터의 키를 가지고있는 특수구조 소방관이다.",
+    "그는 1997년 5월에 태어났으며, 부모님이 없이 할아버지 손에 자랐다.",
+    "그는 반듯한 행실로 빠르게 부방의 자리를 부여받을 수 있었다."
+   ]
+  ]
+ },
+ {
+  "question": "그는 진짜로 누구인가?",
+  "paragraphs": [
+   [
+    "그는 소방관이 아닌 것으로 밝혀졌다. 불법 도박 업체 직원(본인 주장)이다.",
+    "그는 97년생이 아닌 것으로 밝혀졌다. 87년생이라는 신분증을 공개했다.",
+    "그는 고아가 아닌 것으로 밝혀졌다. 아버지와 연락이 닿았다.",
+    "그의 행실은 사실 (이하생략)"
+   ]
+  ]
+ },
+ {
+  "question": "그는 지금 어디에서 무얼 하고 있는가?",
+  "paragraphs": [
+   [
+    "그는 현재 강원도 어느 자택에 숨죽이고 있다. (추정)",
+    "그는 현재 500만원 이상의 사기 혐의를 인정했다. (사실)",
+    "그는 현재 송치된 사건의 가해자로 재판을 기다리고 있다. (예정)"
+   ],
+   [
+    "2027년은 그에게 어떠한 한 해가 될 것인가."
+   ]
+  ]
+ }
+];
 
 })();
 </script>
