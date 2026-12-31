@@ -672,8 +672,13 @@ html[data-motion=calm] .cardSpin{transition:none}
 .gems26 i{color:#837baa;background:#292047;font:900 19px Arial;border-radius:6px;border:1px dashed #4e456b}
 .epilogue{display:flex;gap:6px}.epilogue button{padding-inline:9px}.epilogue button:last-child{flex:1;color:#ffeb94}
 .post26{padding:0;gap:18px}
-.post26 article{border-radius:6px;transform:rotate(-1deg);text-align:left;background:#fff3cd;border:5px solid #ffe2a2;box-shadow:0 0 0 3px #39223a,0 6px #653743;line-height:2;font-size:clamp(14px,4.3cqw,17px);padding:1em 1.45em;color:#3b2644;word-break:keep-all}
-.post26 article p{margin:1em 0;font-weight:600;background:repeating-linear-gradient(transparent 0 calc(2em - 1px),#e3d6bd calc(2em - 1px) 2em)}.post26 h2{font-size:1.2em;line-height:1.4;letter-spacing:-.04em}
+.post26 article{border-radius:6px;transform:rotate(-.45deg);text-align:left;background:#fff3cd;border:5px solid #ffe2a2;box-shadow:0 0 0 3px #39223a,0 6px #653743;line-height:2;font-size:clamp(14px,4.3cqw,17px);padding:1.15em 1.4em;color:#3b2644;word-break:keep-all}
+.post26 article p{margin:.85em 0 0;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;text-wrap:pretty;background:repeating-linear-gradient(transparent 0 calc(2em - 1px),#e3d6bd calc(2em - 1px) 2em)}
+.post26 article p:last-child{margin:1.1em 0 .15em;text-align:right;color:#8f402b;font-weight:900;background:none}
+.post26 .stamp26{display:flex;align-items:center;gap:.46em;font-size:.86em;font-weight:900;letter-spacing:.025em;color:#94442d}
+.post26 .stamp26 svg,.post26 .stamp26 img{width:1.75em;height:1.75em}
+.post26 h2{font-size:clamp(16px,5.65cqw,23px);line-height:1.36;letter-spacing:-.04em;text-wrap:balance;margin:.55em 0 .9em;padding-bottom:.6em;border-bottom:2px dashed #daa571}
+.post26 h2 span{color:#9d4e34;font-size:.8em;letter-spacing:0}
 .date26,.signature26{text-align:right;color:#8f402b;font-weight:900}
 .secret26 h2{font-size:clamp(20px,6.3cqw,26px);color:#fff2c9}
 .allTypes26{position:relative;width:min(83cqw,33svh);aspect-ratio:1;margin:0 auto;background:radial-gradient(closest-side,#873b71,#2f1947 64%,transparent)}
@@ -972,6 +977,12 @@ body:is([data-view=piece],[data-view=sealed]) .award26{animation:none}
  .twoPlates .bonusPlate svg{width:3.35svh}
  .twoPlates .bonusPlate strong{font-size:18px}
 }
+.stormSpeech .falsetto26{font-size:.79em;color:#ffb2da;white-space:nowrap;text-shadow:0 2px #520b39,0 0 5px #ff4e753b}
+.stormSpeech.exchange26{font-size:clamp(12px,4.15cqw,18px);line-height:1.27;text-align:left;padding:.6em 8%;text-wrap:pretty}
+.stormSpeech.exchange26 .turn26{color:#ffedb5;text-align:right}
+.stormSpeech.exchange26 .turn26+.turn26{margin-top:.26em}
+.stormSpeech.exchange26 .turn26.high26{color:#fff2f9;text-align:left}
+
 /* Collection, forge and encounter modifiers */
 header .dexBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px;color:#ffe29a;border-color:#a47b59;white-space:nowrap;padding-inline:7px}
 .dexBtn svg{width:18px}
@@ -1521,7 +1532,7 @@ function ico(name){
  return '<img alt="" class="ico" src="'+c.toDataURL()+'">'
 }
 
-const floors=['부산벙즈','혹시 콩이 문제인걸까','모자라지만 착한 친구들','모자라고 예민한 친구들','올해의 알파이자 오메가'];
+const floors=['부산벙즈','콩이 문제인건가 / 상한콩들','모자라지만 착한 친구들','모자라고 예민한 친구들','올해의 알파이자 오메가'];
 const foes=[
  ["개굴","[이미 자숙탈퇴중인 멤버입니다]","frog","#74c78a",1,95,52,10,"술김에 선넘다가 자진 강퇴한 안타까운 노망 올드비"],
  ["양이","뇌 한 번 비우러 가볼게요!!","cat","#eb99c6",1,244,68,12,"홧김에 보룸에서 완장뒷담.. 나 스듀방 만들고싶다고 까꽈꽈꼮"],
@@ -1530,11 +1541,11 @@ const foes=[
  ["검은콩","ㅋㅋ 네~ 걍 제가 나갈게요~","bat","#7774bd",2,80,89,16,"암튼 내가 옳아서 글삭튀한 멤버입니다"],
  ["지지상렬","혹시 저 지금 고민 상담 해도 될까요..?","dog","#88a3e6",3,80,85,16,"상렬아!!!!"],
  ["신우","커피 좋아하세요 저는 좋아해요 네","owl","#d69363",3,171,98,16,"진짜 친구가 만들고싶었던 안타까운 아이"],
- ["김촌식","","fox","#fa8756",3,262,104,18,"김촌식님 너무 멋있네요 번호좀 주실래요? (촌식이 가성)"],
+ ["김촌식","제 스타일 이시네요 ㅋㅋ (촌식이 가성)\n\n뭐가요?\n\n얼굴이요 (촌식이 가성)\n\n아 감사해요구르트","fox","#fa8756",3,262,104,18,"김촌식님 너무 멋있네요 번호좀 주실래요? (촌식이 가성)"],
  ["레라리","왜 도대체 낫 이해 오케이???!!!?!","bunny","#ff83ac",4,262,102,18,"왜 내 첫 벙 얘기 같이 안해주냐 불편하다 꺼ㅏ까꽈꽈꼬"],
  ["냐모","불편사항 한가지만 더 말씀드려도 될까요..!","cat","#bc8af8",4,171,113,18,"비벙인거 아는데 나 불편했다고 좀 처리해달라고 완장들아 꽊까꼬까"],
  ["대화고파","더욱이 여긴 내향인이라는 조건의 방이잖아요","moth","#93acdb",4,80,122,20,"고픈게 정말 대화가 맞았을것인가"],
- ["포덕","나는.. 읽기 쉬운 마음이야..","lord","#f44288",5,171,243,20,"(작성중)"]
+ ["포덕","나는.. 읽기 쉬운 마음이야..","lord","#f44288",5,171,243,20,"\"맥주한잔하실분\" - 그의 마지막 메시지"]
 ].map(([name,q,pet,color,f,x,hp,atk,desc],idx)=>({name,q,pet,color,f,x,hp,atk,desc,y:273-(f-1)*57,idx:idx+50,evil:true}));
 function sconce(p,x,y,k=1){
  let {R,L,E,P}=p;for(let i=3;i;i--)E(x,y-2,5*i,6*i,'#ff6b4219');R(x-1,y,3,7,'#160f32');R(x-4,y,9,2,'#f59b51');R(x-3,y+2,7,2,'#854353');P('#fa4143',x-3,y-1,x-4,y-7,x-2,y-5,x+2,y-14,x+2,y-6,x+4,y-8,x+3,y-1);E(x,y-4,2,4,'#ffab27');E(x,y-3,1,2,'#fffaac')
@@ -1567,7 +1578,7 @@ function arena(f){
 
 const islands=[
  {x:66,y:219,name:'부산벙즈',land:'#74c96c',light:'#c2ec6f',shore:'#f3c079'},
- {x:187,y:174,name:'콩 삼인방',land:'#47ab6e',light:'#a6de62',shore:'#dea95f'},
+ {x:187,y:174,name:'상한콩들',land:'#47ab6e',light:'#a6de62',shore:'#dea95f'},
  {x:66,y:129,name:'착한 친구들',land:'#de925d',light:'#ffd565',shore:'#cd7a54'},
  {x:187,y:84,name:'예민한 친구들',land:'#65b8de',light:'#c3f2fb',shore:'#8f95cd'},
  {x:66,y:39,name:'최후의 성',land:'#8658ac',light:'#cf8ce3',shore:'#a1598e'}
@@ -2413,7 +2424,7 @@ heroes=[
   "r": 0,
   "pet": "cat",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "퇴근이라 우는 새",
   "idx": 48,
   "t": 8,
   "choices": [
@@ -2544,11 +2555,11 @@ heroes=[
  },
  {
   "name": "쵸쵸",
-  "q": "(작성중)",
-  "r": 1,
+  "q": "쿵 짝 나는 쵸쵸",
+  "r": 0,
   "pet": "moth",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "답은 야구다 야구로 이 스트레스를 날린다",
   "idx": 59,
   "t": 6
  }
@@ -2614,7 +2625,8 @@ const namedFlavors={
  "전직 11년차 스트릿 댄서 똥식": "이건 첫번째 레슨",
  "퀸 리도": "Slayyyy 이것이 퀸의 자신감",
  "컴공학개론 희야": "우리 모두는 누군가의 첫사랑이었다",
- "로맨스광인 갈비": "요약불가"
+ "로맨스광인 갈비": "요약불가",
+ "율이커": "그를 막으면 큰일이 난다"
 };
 const battleLines={
  "서핑 가리냐": [
@@ -2822,6 +2834,21 @@ const battleLines={
   "고민상담 인데 혹시 가능하신분계신가해서요",
   "늦게 올려서 죄송해요 다른거 하다가 시간이 너무 지났네요..;;"
  ],
+ "김촌식": [
+  "제 스타일 이시네요 ㅋㅋ (촌식이 가성)\n\n뭐가요?\n\n얼굴이요 (촌식이 가성)\n\n아 감사해요구르트",
+  "갠톡 걸면 받아줘요? (촌식이 가성)\n\n돈 많아요?\n\n아뇨 (촌식이 가성)\n\nㅈㅈ여\n\n피시방 알바 하면서 먹여살리는건 안될까요.. (촌식이 가성)",
+  "화이트 하임 맛나겠다\n\n사드릴게요 갠톡좀 받아주세요 (촌식이 가성)\n\n오늘 첨봤어요",
+  "프라이머리 노래 다 좋아해서요 ㅋㅋㅋㅋ (촌식이 가성)\n\n저는 계란프라이 좋아해요\n\n앜ㅋㅌㅌㅌㅌㅌㅋㅋㅌㅋㅋㅋㅋㅋㅋㅋㅋ 재밌으시네요 (촌식이 가성)",
+  "요새 책쓰다가 스트레스를 너무 받아서 괜히 말실수할까봐",
+  "제가 문제 내드릴까요 나비에-스토크스 방정식(Navier-Stokes Equations)이 궁극적으로 설명하고자 하는 물리적 현상은 무엇인가요?",
+  "저 원그리기 져보고싶어요",
+  "손이 커서요 농구공 한손에 (촌식이 가성)",
+  "저도 포스트에 얼공했어요 (촌식이 가성)",
+  "뱅님은 존잘 맞지만 전 아닙니다 (촌식이 가성)",
+  "번호 막눌러서 걸었던게 하필 그분 번호였을 확률이 ㄹㅈㄷ에요",
+  "아니 길가다가 곰이 길막하길래 ㅋㅋㅋ 바로 야차떴어요 (촌식이 가성)",
+  "나가면 꿈에서 촌식이랑 1대1데이트함요"
+ ],
  "레라리": [
   "왜 도대체 낫 이해 오케이???!!!?!",
   "내가 제일 서운래 진짜로 21벙 얘기중인데 내 첫 벙 자꾸 딴 얘기하고 진쩌 열받기 직전!!",
@@ -2894,6 +2921,7 @@ const namedRoles={
  "율이커": 0,
  "붕어빵 학살자 율": 2
 };
+const biscuitPost=["Goodbye 2026 & Happy 2027 from 비스킷!","다들 고생많으셨습니다🥰","적어도 비스킷의 시선으로는\n여러분 모두 다 2025년보다 더 나은 사람이 되는 데에 성공하셨어요,","그런만큼 내년엔 더 행복한 한 해를 보내신다면 좋겠습니다.","오늘도 또 좋은밤!!"];
 // Bracket Kakao system notices, preserving spelling and punctuation even inside a quote.
 function formatLine(s){
  return s.replace(/\[?(?:(?:(?:관리자|운영자|방장|부방장)(?:가|이|에\s*의해)\s*(?:메[시세]지(?:가|를)?\s*)?|메[시세]지(?:가|를)?\s*(?:(?:관리자|운영자|방장|부방장)에\s*의해\s*)?)(?:삭제\s*(?:되었습니다|됐습니다|하였습니다|했습니다|됨)|지웠습니다|지워졌습니다|가렸습니다|가려졌습니다|가린\s*메[시세]지입니다)|삭제된\s*메[시세]지(?:입니다)?)[.!]?\]?/g,match=>'['+match.replace(/^\[|\]$/g,'')+']')
@@ -4753,15 +4781,34 @@ async function meteorStorm(field,units,boss,impact){
  surface.className='castCanvas';surface.dataset.cast='boss';
  const speech=document.createElement('div');
  const line=battleLine(boss,boss);
- const letters=typeof Intl.Segmenter==='function'?
-  Array.from(new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(line),part=>part.segment):Array.from(line);
- speech.className='stormSpeech'+(letters.length>46?' longLine':'');
+ const multi=boss.name==='김촌식'&&line.includes('\n\n');
+ const tag='(촌식이 가성)';
+ const segments=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ko',{granularity:'grapheme'}):null;
+ const glyphs=[];
+ function printInto(parent,text){
+  for(const unit of segments?segments.segment(text):text){
+   const part=document.createElement('span');
+   part.textContent=segments?unit.segment:unit;
+   part.setAttribute('aria-hidden','true');parent.append(part);glyphs.push(part)
+  }
+ }
+ // Keep each speaking turn intact, including the small voice cue. Measure before typing.
+ const turns=multi?line.split('\n\n'):[line];
+ for(const [i,turn] of turns.entries()){
+  const alt=boss.name==='김촌식'&&turn.endsWith(tag);
+  let row=speech;
+  if(multi){
+   if(i)speech.append(document.createTextNode('\n\n'));
+   row=document.createElement('div');row.className='turn26'+(alt?' high26':'');speech.append(row)
+  }
+  printInto(row,alt?turn.slice(0,-tag.length):turn);
+  if(alt){
+   const marker=document.createElement('small');marker.className='falsetto26';row.append(marker);printInto(marker,tag)
+  }
+ }
+ const length=glyphs.length;
+ speech.className='stormSpeech'+(length>46?' longLine':'')+(multi?' exchange26':'');
  speech.setAttribute('role','status');speech.setAttribute('aria-label',line);
- // Reserve every character's width before the first one appears. A word never jumps lines mid-print.
- const glyphs=letters.map(letter=>{
-  const part=document.createElement('span');
-  part.textContent=letter;part.setAttribute('aria-hidden','true');speech.append(part);return part
- });
  field.append(surface);if(line)field.append(speech);field.classList.add('castingStorm');
  const rect=surface.getBoundingClientRect();
  const targets=units.flatMap((unit,i)=>{
@@ -4769,12 +4816,12 @@ async function meteorStorm(field,units,boss,impact){
   const a=unit.querySelector('img').getBoundingClientRect();
   return [{x:(a.left+a.width/2-rect.left)*800/rect.width,y:(a.top+a.height*.74-rect.top)*840/rect.height}]
  }).sort((a,b)=>a.x-b.x);
- const step=letters.length>50?32:39;
- const typeEnd=145+step*letters.length,first=Math.max(1250,typeEnd+180);
+ const step=length>50?32:39;
+ const typeEnd=145+step*length,first=Math.max(1250,typeEnd+180);
  const cut=skillCutIn(field,boss,line,true);
  const ribbonOffset=6+50*speech.offsetHeight/field.clientHeight;
  const hits=[first,first+375,first+790];
- const fadeAt=Math.max(hits[2]+420,typeEnd+Math.min(3600,760+letters.length*17)),end=fadeAt+1020;
+ const fadeAt=Math.max(hits[2]+420,typeEnd+Math.min(3600,760+length*17)),end=fadeAt+1020;
  const rand=seed(9811+boss.idx*23+run.raid.bursts),tau=2*Math.PI;
  const sparks=Array.from({length:46},()=>({x:rand(1000),y:rand(950),k:rand(100)/100,w:rand(4)+1}));
  const sky=g.createLinearGradient(0,0,0,840);
@@ -4850,15 +4897,16 @@ async function meteorStorm(field,units,boss,impact){
  function paintStorm(ms){
   const intro=sweepOut(cue(ms,0,241)),fade=cue(ms,fadeAt,end-fadeAt);
   const opacity=intro*(1-fade*fade*(3-2*fade));
-  const above=cut.frame(ms,first-85);
+  // Keep the face clear of the alternating lines through the final reply.
+  const above=cut.frame(ms,first+(multi?145:-85));
   speech.style.top=(36+ribbonOffset*above)+'%';
   speech.style.opacity=opacity;
   speech.style.transform='translate('+(1-intro)*23+'%,'+(-50-fade*10)+'%) rotate(-2deg)';
-  const n=Math.min(letters.length,Math.max(0,Math.floor((ms-145)/step)+1));
+  const n=Math.min(length,Math.max(0,Math.floor((ms-145)/step)+1));
   if(n>printed){
    if(printed)glyphs[printed-1].classList.remove('typing');
    while(printed<n)glyphs[printed++].classList.add('printed');
-   if(n<letters.length)glyphs[n-1].classList.add('typing');
+   if(n<length)glyphs[n-1].classList.add('typing');
    if(n%3===1)beep(341,.027,220)
   }
   g.clearRect(0,0,800,840);g.save();g.globalAlpha=opacity;
@@ -4942,6 +4990,7 @@ function promotion(parent,art,owned,rare){
   }
  }
 }
+
 const backdrops=new Map();
 function stage(f,ceremony=false){
  let cacheKey=f+(ceremony?10:0);if(backdrops.has(cacheKey))return backdrops.get(cacheKey);
@@ -5395,7 +5444,7 @@ async function versus(){
 }
 
 function stageParts(f){
- return [['최초의','부산벙즈'],['혹시','콩이 문제인걸까'],['모자라지만','착한 친구들'],['모자라고','예민한 친구들'],['올해의','알파이자 오메가']][f-1]
+ return [['최초의','부산벙즈'],floors[1].split(' / '),['모자라지만','착한 친구들'],['모자라고','예민한 친구들'],['올해의','알파이자 오메가']][f-1]
 }
 function stageName(f,tail=''){
  const [prefix,main]=stageParts(f);
@@ -5544,8 +5593,14 @@ function rematchHome(){
 function openLetter(){
  if(!complete())return;
  run.phase='letter';save();
+ const [greeting,...paragraphs]=biscuitPost;
+ const opening=esc(greeting||'').replace(' from ', '<br><span>from ') + (greeting?.includes(' from ')?'</span>':'');
  show('letter',`<section class="post26">
- <article><h2>비스킷의 편지</h2><p>(작성중)</p></article>
+ <article>
+  <div class="stamp26">${ico('cookie')} 비스킷의 편지</div>
+  <h2>${opening}</h2>
+  ${paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')}
+ </article>
  ${btn('story','이재훈 그는 누구인가 '+ico('go'),'primary')}</section>`)
 }
 function openStory(){
