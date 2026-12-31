@@ -2972,7 +2972,7 @@ function formatLine(s){
 const sangCalls=['상렬아!!','상렬아...','상렬아~~','상렬아..!!!!','아니 상렬아..','상렬아?!','상렬아ㅠㅠ','야 상렬아!!!','상렬아 제발...','상렬아아아아!!!!','상렬아~?','아니 근데 상렬아...'];
 let lastSangCall='';
 function battleLine(c,opponent){
- if(opponent?.evil&&opponent.name==='지지상렬'){
+ if(!c.evil&&opponent?.evil&&opponent.name==='지지상렬'){
   lastSangCall=pick(sangCalls.filter(line=>line!==lastSangCall));
   return lastSangCall
  }
