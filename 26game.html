@@ -960,6 +960,79 @@ body:is([data-view=piece],[data-view=sealed]) .award26{animation:none}
  .twoPlates .bonusPlate svg{width:3.35svh}
  .twoPlates .bonusPlate strong{font-size:18px}
 }
+/* Collection, forge and encounter modifiers */
+header .dexBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px;color:#ffe29a;border-color:#a47b59;white-space:nowrap;padding-inline:7px}
+.dexBtn svg{width:18px}
+.dexBtn i{position:absolute;top:-4px;right:-4px;background:#ff445c;border:2px solid #fff2aa;width:11px;height:11px;border-radius:50%;box-shadow:0 0 8px #ff8830}
+@media(max-width:430px){.hud{gap:4px}header .ui{padding-inline:6px;min-width:32px}header .brand{gap:4px;font-size:13px}.brand b span{display:none}}
+@media(max-width:388px){header .brand b{display:none}}
+@media(max-width:340px){header .dexBtn svg{display:none}header .resetBtn span{display:none}}
+.packMeter{display:flex;align-items:center;justify-content:center;gap:5px 10px;font-size:clamp(11px,3.3vw,15px);color:#fff1a2;font-weight:900;letter-spacing:-.035em;flex-wrap:wrap;margin:8px auto 12px;line-height:1.35}
+.packMeter b{color:#d6cff1;font-weight:700}.packMeter.due b{color:#92ffdf;text-shadow:0 0 9px #75ffe788}
+.bounty .packMeter{margin:1px auto 12px;color:#ffdb77}
+.bounty .packMeter b{font-size:.9em}
+.rematchPerk{display:flex;align-items:center;justify-content:center;gap:.55em;position:relative;isolation:isolate;overflow:hidden;width:100%;padding:7px 5px;color:var(--buff);border:1px solid color-mix(in srgb,var(--buff) 65%,transparent);border-radius:7px;font-size:clamp(13px,3.9vw,17px);background:linear-gradient(105deg,#191037,color-mix(in srgb,var(--buff) 16%,#191037),#191037)}
+.rematchPerk i{font:900 21px/1 Arial;text-shadow:0 0 9px var(--buff)}
+.rematchPerk small{color:#eee9ff;font-size:.81em}
+.rematchPerk:after{content:'';position:absolute;inset:-8px auto -8px -35%;width:21%;background:linear-gradient(90deg,transparent,#fff5,transparent);animation:statShine 3s .2s both infinite}
+body[data-view=map] .rematch{gap:clamp(5px,1.2svh,11px)}
+@media(max-height:745px){.rematch .fort26{height:22svh}.rematchPerk{padding:4px}.rematch .primary{padding-block:5px;min-height:44px}}
+@media(max-height:620px){.rematch .fort26{height:18svh}.rematch.panel{padding-block:8px}.rematch .epilogue button{min-height:36px;padding-block:4px}}
+body:has(.dexModal[open],.dexDetail[open]){overflow:hidden}
+dialog.dexModal,dialog.dexDetail{container-type:inline-size;background:linear-gradient(170deg,#2c2056,#161333 36%,#151231);border:2px solid #7665b0;padding:12px 12px 15px;max-width:min(95vw,467px);border-radius:15px;box-shadow:0 0 0 3px #110e27,inset 0 1px #c1a1ea,0 18px 35px #0006}
+dialog.dexModal[open]{display:flex;flex-direction:column;max-height:91svh;height:91svh;overflow:hidden}
+.dexModal .titlebar,.dexDetail .titlebar{align-items:center;padding-bottom:5px}
+.dexModal .titlebar h2,.dexDetail .titlebar h2{font-size:clamp(19px,6cqw,26px);font-weight:1000;letter-spacing:-.045em}
+.dexModal .ui,.dexDetail .ui{min-height:32px;min-width:32px;padding:4px}
+.dexStats{display:flex;justify-content:space-between;font-size:clamp(12px,3.85cqw,17px);font-weight:800;color:#c9c3e5}
+.dexStats span+span{color:#ffd97f}.dexStats strong{padding-left:.26em;color:#fff6d2;font-family:Arial,sans-serif}
+.dexLine{border-radius:6px;padding:2px;margin-top:7px;background:#0b0923;box-shadow:0 1px #746298}
+.dexLine i{display:block;height:5px;background:linear-gradient(90deg,#7bd8ff,#bc90ff,#ffe27a);border-radius:5px}
+.dexTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0 3px}
+.dexFilter{font-size:clamp(12px,4cqw,16px);font-weight:900;padding:7px 2px;min-height:34px;background:#35295a;border-radius:6px;border:1px solid #61528b;color:#c9bfea}
+.dexFilter[aria-pressed=true]{color:#3c1c3a;background:linear-gradient(#ffe38c,#ffc343);border-color:#fff3bd;box-shadow:0 2px #994c32}
+.dexScroll{overscroll-behavior:contain;overflow:auto;padding:2px 5px 18px;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#62578e transparent}
+.dexType{display:flex;align-items:center;gap:9px;color:var(--tint);margin:14px 0 8px;line-height:1.2;letter-spacing:-.03em;font-size:clamp(14px,4.7cqw,19px)}
+.dexType:before{content:'';width:8px;height:8px;transform:rotate(45deg);background:var(--tint);box-shadow:0 0 7px var(--tint)}
+.dexType:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--tint),transparent);opacity:.55}
+.dexType span{font:bold .78em Arial;color:#c6badb}
+.dexGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 7px;align-items:stretch}
+.dexCell{position:relative;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:3px;min-width:0;padding:5px 3px 7px;border-radius:9px;isolation:isolate;line-height:1.22;font-size:clamp(11px,3.55cqw,15px);color:#fff5ef;border:2px solid color-mix(in srgb,var(--tint) 68%,#271337);background:radial-gradient(ellipse at 50% 27%,color-mix(in srgb,var(--tint) 45%,#251c45),#211831 71%);box-shadow:0 3px #0a0824,inset 0 0 0 2px #ffffff10}
+.dexCell:disabled{filter:none;opacity:1;cursor:default}
+.dexCell.masked{color:#a09aba;background:linear-gradient(#382e5b,#201c3d);border-color:#524971}
+.dexCell.foil{color:#ffe184;border:2px solid #ffdb69;background:radial-gradient(ellipse at 50% 38%,#a05950,#502b45 68%,#35213e);animation:dexGlow 2.3s ease-in-out infinite alternate}
+.dexCell.foil.masked{background:radial-gradient(ellipse at 50% 32%,#775446,#3b263d 75%)}
+@keyframes dexGlow{from{box-shadow:0 0 5px #f9ae2f80,inset 0 0 7px #ffdc5f26}to{box-shadow:0 0 10px #ffbd43ba,inset 0 0 11px #ffce4240}}
+.dexImage{position:relative;display:grid;place-items:center;width:94%;aspect-ratio:1}
+.dexImage img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 3px 1px #140c27a8)}
+.masked img{filter:brightness(0) opacity(.72)}
+.masked i{display:grid;place-items:center;position:absolute;inset:0;color:#f8edff;font:1000 clamp(23px,8.6cqw,38px)/1 Arial;text-shadow:0 3px #635681}
+.foil .masked i,.foil.masked i{color:#ffde84;text-shadow:0 0 10px #ffb238}
+.dexName{display:block;min-width:0;max-width:97%;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.05em;font-weight:900}
+.foilStar{position:absolute;left:4px;top:1px;z-index:1;font-size:1.35em;color:#ffe584;text-shadow:0 0 7px #ffb820}
+.shardIcon{display:inline-block!important;vertical-align:-.15em;width:1.13em;height:1.2em;filter:drop-shadow(0 1px 1px #241639)}
+.shardStock{margin-top:auto;color:#ffeaa8;font:bold .96em/1.2 Arial,sans-serif}
+.shardStock.canForge{background:#ffdd62;color:#4b2344;border-radius:4px;padding:1px 6px}
+.emptyDex{margin:18% auto;color:#e1d5ff;text-align:center;line-height:1.65;font-size:14px;word-break:keep-all}
+.dexFocus{text-align:center;position:relative;padding:5px 10px 10px;isolation:isolate;background:radial-gradient(ellipse 65% 45% at 50% 30%,color-mix(in srgb,var(--tint) 43%,transparent),transparent);border-radius:12px}
+.dexFocus.foil{background:radial-gradient(ellipse 65% 45% at 50% 28%,#efb34288,transparent)}
+.dexHero{position:relative;display:grid;place-items:center;width:100%;height:min(63cqw,32svh);margin:0 auto}
+.dexHero img{width:min(64cqw,32svh);height:min(64cqw,32svh);object-fit:contain;image-rendering:auto}
+.dexFocus.forged .dexHero{animation:forge .68s cubic-bezier(.17,.63,.28,1.3) both}
+@keyframes forge{0%{transform:scale(.44) rotate(-10deg);filter:brightness(4)}52%{transform:scale(1.08) rotate(3deg);filter:brightness(1.42)}100%{transform:none;filter:none}}
+.dexFocus h3{font-size:clamp(20px,6.25cqw,27px);color:#fff4d4;margin:8px auto 4px;word-break:keep-all}
+.dexFocus p{font-size:clamp(13px,4.1cqw,18px);margin:6px 0;line-height:1.42;word-break:keep-all}
+.dexMeta,.dexRole,.forgeLine{display:flex;align-items:center;justify-content:center;gap:10px}
+.dexMeta .type{position:static}.dexRole{margin:10px 0 0;font-size:14px}
+.craftRecord{font-size:13px;color:#ffc569}
+.forgeLine{border:1px solid #c49356;background:#4a2d3e;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:clamp(14px,4.2cqw,19px);color:#ffda77}
+.forgeLine .primary{margin-left:auto;min-height:38px;font-size:14px;max-width:61%;padding:6px 9px}
+.dexReturn,.equipNamed{margin-top:10px;font-size:16px;min-height:42px;width:100%}
+.upFace .shardNotice{position:absolute;left:5%;right:5%;top:49%;display:flex;align-items:center;justify-content:center;gap:2.5cqw;padding:2cqw;color:#fff6ca;background:#311937f5;border:2px solid #ffc752;border-radius:2cqw;font-size:4.25cqw;line-height:1.18;font-weight:900;box-shadow:0 0 12px #ffad3eaa;animation:shardIn .48s .44s both}
+.upFace .shardNotice b{display:block;font-size:4.65cqw;color:#ffe07d;margin-top:1.1cqw}.shardNotice .shardIcon{width:8cqw;height:9cqw}
+.upFace .ribbon.shardMini{border-color:#ffce61;background:#613137;color:#ffe69d}
+@keyframes shardIn{from{opacity:0;transform:translateY(12px) scale(.73)}to{opacity:1;transform:none}}
+
 </style>
 <canvas id="sky" aria-hidden="true"></canvas><div id="spark" aria-hidden="true"></div>
 <div id="game"><header></header><main></main></div>
@@ -1460,18 +1533,23 @@ heroes=[
   "t": 0,
   "choices": [
    "니가멀알어",
-   "자빠졌네"
+   "자빠졌네",
+   "점심메뉴 추천 받습니다"
   ]
  },
  {
   "name": "강쥐",
-  "q": "압빠!!!! 삼촌!!!",
+  "q": "압빠!!!!",
   "r": 2,
   "pet": "dog",
   "rare": [],
   "desc": "유부가 됐어도 강쥐는 어린이맛",
   "idx": 1,
-  "t": 0
+  "t": 0,
+  "choices": [
+   "압빠!!!!",
+   "삼촌!!!"
+  ]
  },
  {
   "name": "모모",
@@ -1485,13 +1563,17 @@ heroes=[
  },
  {
   "name": "르케",
-  "q": "(엄지척이모티콘)",
+  "q": "좋은밤입니다",
   "r": 2,
   "pet": "bunny",
   "rare": [],
   "desc": "2.5차원의 그녀",
   "idx": 3,
-  "t": 0
+  "t": 0,
+  "choices": [
+   "좋은밤입니다",
+   "(따봉이모티콘)"
+  ]
  },
  {
   "name": "오리",
@@ -1505,7 +1587,7 @@ heroes=[
  },
  {
   "name": "김뽀식",
-  "q": "(작성중)",
+  "q": "아~웃기네",
   "r": 1,
   "pet": "chick",
   "rare": [],
@@ -1523,7 +1605,11 @@ heroes=[
   ],
   "desc": "이모티콘으로 화음 쌓아주는 프로 리액션러",
   "idx": 6,
-  "t": 1
+  "t": 1,
+  "choices": [
+   "웅니ㅠ",
+   "허거덩"
+  ]
  },
  {
   "name": "톰도독",
@@ -1538,12 +1624,13 @@ heroes=[
   "t": 1,
   "choices": [
    "희희..",
-   "나 내생에 10살연하랑 데이트할거라고는 상상도못했어"
+   "나 내생에 10살연하랑 데이트할거라고는 상상도못했어",
+   "ㅈㅅ.."
   ]
  },
  {
   "name": "도현",
-  "q": "(작성중)",
+  "q": "벙참여하겠습니다",
   "r": 2,
   "pet": "owl",
   "rare": [],
@@ -1574,7 +1661,11 @@ heroes=[
   ],
   "desc": "여신님은 사실 사랑이 많이 감춰져있다",
   "idx": 10,
-  "t": 2
+  "t": 2,
+  "choices": [
+   "정신 꺾어진?",
+   "나는 존예를 보면 침을 흘리는 습관이 있어"
+  ]
  },
  {
   "name": "라이언",
@@ -1588,17 +1679,21 @@ heroes=[
  },
  {
   "name": "송달",
-  "q": "(작성중)",
+  "q": "한잔해",
   "r": 0,
   "pet": "cat",
   "rare": [],
   "desc": "바쁘게 구르는데 아이러니하게 텐션의 바퀴, 안정화됨",
   "idx": 12,
-  "t": 2
+  "t": 2,
+  "choices": [
+   "한잔해",
+   "달콩이 사랑해"
+  ]
  },
  {
   "name": "뒹굴",
-  "q": "(작성중)",
+  "q": "아 외모정병온다.. 미용실가야하는데",
   "r": 1,
   "pet": "frog",
   "rare": [],
@@ -1614,11 +1709,15 @@ heroes=[
   "rare": [],
   "desc": "세상이 다 빡침",
   "idx": 14,
-  "t": 3
+  "t": 3,
+  "choices": [
+   "진ㅉ ㅏ. . 너무 싫다 . . .",
+   "웅. . 퇴사할게"
+  ]
  },
  {
   "name": "동글",
-  "q": "(작성중)",
+  "q": "잘하자",
   "r": 1,
   "pet": "fox",
   "rare": [
@@ -1626,7 +1725,11 @@ heroes=[
   ],
   "desc": "폭주기관차",
   "idx": 15,
-  "t": 3
+  "t": 3,
+  "choices": [
+   "잘하자",
+   "하이바 깜빡했다 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ"
+  ]
  },
  {
   "name": "홍차",
@@ -1643,13 +1746,17 @@ heroes=[
  },
  {
   "name": "됴됴",
-  "q": "(작성중)",
+  "q": "여러분 저 너무 슬퍼요..",
   "r": 0,
   "pet": "duck",
   "rare": [],
   "desc": "희로애락 불타는 20대의 빛 그 자체",
   "idx": 17,
-  "t": 4
+  "t": 4,
+  "choices": [
+   "여러분 저 너무 슬퍼요..",
+   "전남친한테 전화해볼까요"
+  ]
  },
  {
   "name": "죠씨",
@@ -1659,7 +1766,12 @@ heroes=[
   "rare": [],
   "desc": "빌런이야?(솔깃) 변태야?(솔깃)",
   "idx": 18,
-  "t": 4
+  "t": 4,
+  "choices": [
+   "꺄르르",
+   "누가 오늘 출근해?",
+   "음?"
+  ]
  },
  {
   "name": "설날",
@@ -1672,7 +1784,11 @@ heroes=[
   ],
   "desc": "봉인된 틈새로 잘 배운 변태의 품격이 흘러나오는 중",
   "idx": 19,
-  "t": 5
+  "t": 5,
+  "choices": [
+   "업무에 참고하시기 바랍니다",
+   "고소합니다"
+  ]
  },
  {
   "name": "세린",
@@ -1716,7 +1832,11 @@ heroes=[
   "rare": [],
   "desc": "쭈굴궁상미와 투덜투덜이 늘고 삐쭉은 줄어들어 큐?티해졌다",
   "idx": 23,
-  "t": 6
+  "t": 6,
+  "choices": [
+   "왜 벌써 배가 고프지..",
+   "지피티 무료버전은 잘 안해주네.."
+  ]
  },
  {
   "name": "똥식",
@@ -1742,7 +1862,7 @@ heroes=[
  },
  {
   "name": "리도",
-  "q": "(작성중)",
+  "q": "솔로는 공휴일에 휴무도못내나",
   "r": 0,
   "pet": "bunny",
   "rare": [
@@ -1750,7 +1870,11 @@ heroes=[
   ],
   "desc": "퀸으로 진화한 잔망쟁이",
   "idx": 26,
-  "t": 7
+  "t": 7,
+  "choices": [
+   "솔로는 공휴일에 휴무도못내나",
+   "제발 오늘 손님이없었으면"
+  ]
  },
  {
   "name": "촌사람",
@@ -1760,7 +1884,12 @@ heroes=[
   "rare": [],
   "desc": "둥그렇고 부드러운 화로의 여신 헤스티아",
   "idx": 27,
-  "t": 7
+  "t": 7,
+  "choices": [
+   "멋져",
+   "야식먹고싶지만.. 참아야지",
+   "조카보러가야해ㅠㅠ"
+  ]
  },
  {
   "name": "희야",
@@ -1781,13 +1910,17 @@ heroes=[
  },
  {
   "name": "양말",
-  "q": "(작성중)",
+  "q": "엥",
   "r": 0,
   "pet": "cat",
   "rare": [],
   "desc": "게임하느라 바쁨",
   "idx": 29,
-  "t": 8
+  "t": 8,
+  "choices": [
+   "엥",
+   "머야!"
+  ]
  },
  {
   "name": "갈비",
@@ -1813,7 +1946,7 @@ heroes=[
  },
  {
   "name": "냠냠",
-  "q": "(작성중)",
+  "q": "잉ㅠ",
   "r": 0,
   "pet": "duck",
   "rare": [],
@@ -1863,7 +1996,7 @@ heroes=[
  },
  {
   "name": "율",
-  "q": "(작성중)",
+  "q": "붕어빵 2844949개 사줘",
   "r": 0,
   "pet": "owl",
   "rare": [],
@@ -1933,7 +2066,7 @@ heroes=[
  },
  {
   "name": "백수",
-  "q": "(작성중)",
+  "q": "ㅋㅋ",
   "r": 1,
   "pet": "dog",
   "rare": [],
@@ -1953,11 +2086,11 @@ heroes=[
  },
  {
   "name": "냉상",
-  "q": "(작성중)",
+  "q": "어솨솨",
   "r": 2,
   "pet": "otter",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "올해는 드디어 벙에 나왔다",
   "idx": 46,
   "t": 11
  },
@@ -1973,7 +2106,7 @@ heroes=[
  },
  {
   "name": "배우새",
-  "q": "(작성중)",
+  "q": "크아악",
   "r": 0,
   "pet": "cat",
   "rare": [],
@@ -1997,7 +2130,7 @@ heroes=[
   "r": 0,
   "pet": "imp",
   "rare": [],
-  "desc": "(작성중)",
+  "desc": "영혼의 롤단짝 율과 함께 사라짐",
   "idx": 50,
   "t": 9
  },
@@ -2062,6 +2195,97 @@ function redrawOffer(){
 
 
 const raidMode=true;
+const cardFlavor=c=>c.title?'(미정)':c.desc;
+const named=heroes.flatMap(c=>c.rare.map(title=>({...c,title,desc:'(미정)'})));
+const rankCap=26,recipe=26;
+let packCount=0,fragments={},forged={},recentIds=[];
+const discovered=c=>c.title?album.has(c.title):seen.has(c.idx);
+const shardCount=title=>fragments[title]||0;
+function readCollection(s){
+ packCount=Number.isSafeInteger(s.packCount)&&s.packCount>0?s.packCount:0;
+ recentIds=Array.isArray(s.recentIds)?s.recentIds.slice(0,5):[];
+ for(const c of named){
+  const made=s.forged?.[c.title];
+  if(Number.isSafeInteger(made)&&made>0)forged[c.title]=made;
+  const amount=s.fragments?.[c.title];
+  if(Number.isSafeInteger(amount)&&amount>0)fragments[c.title]=amount
+ }
+}
+function shardFor(c){
+ if(c.title)return c.title;
+ const pool=c.rare.length?c.rare:named.map(n=>n.title);
+ const missing=pool.filter(title=>!album.has(title));
+ return pick(missing.length?missing:pool)
+}
+function addShard(c,count=1){
+ const title=shardFor(c);
+ fragments[title]=shardCount(title)+count;
+ return title
+}
+function selectNamed(){
+ const missing=named.filter(c=>!discovered(c));
+ return pick(missing.length?missing:named)
+}
+function pickStandard(pool,reward){
+ const weights=pool.map(c=>{
+  const current=reward&&run.roster.find(x=>x.idx===c.idx);
+  const weight=!seen.has(c.idx)?4:!current?1.5:Math.max(.28,1/Math.sqrt(rankOf(current)));
+  return weight*(recentIds.includes(c.idx)?.29:1)
+ });
+ let target=Math.random()*weights.reduce((a,b)=>a+b,0);
+ return pool.find((_,i)=>(target-=weights[i])<0)||pool.at(-1)
+}
+function packRate(reward){return reward&&hasPerk('lucky')?20:10}
+function countdown(reward){
+ const left=10-packCount%10;
+ const guarantee=heroes.every(discovered)?'네임드':'미발견 또는 네임드';
+ return `<div class="packMeter ${left===1?'due':''}"><span>★ 네임드 ${packRate(reward)}%</span><b>${left===1?'이번 팩':left+'팩 뒤'} · ${guarantee} 확정</b></div>`
+}
+function draw(reward=false){
+ if(reward&&(mode!=='prize'||!tickets))return;
+ const tenth=(packCount+1)%10===0;
+ const rare=Math.random()*100<packRate(reward)||(tenth&&heroes.every(discovered));
+ const cards=rare?[selectNamed()]:[];
+ function add(test=()=>true){
+  const pool=heroes.filter(c=>test(c)&&!cards.some(x=>x.idx===c.idx));
+  if(pool.length)cards.push(pickStandard(pool,reward))
+ }
+ if(tenth&&!rare)add(c=>!discovered(c));
+ if(!reward){
+  const matches=c=>c.t===activePack();
+  if(!cards.some(matches))add(matches);
+  for(const r of [0,1,2])if(!cards.some(c=>c.r===r))add(c=>c.r===r)
+ }
+ while(cards.length<5)add();
+ for(let i=cards.length-1;i>0;i--){let j=rnd(i+1);[cards[j],cards[i]]=[cards[i],cards[j]]}
+ hand=cards;entry=[];recentIds=cards.map(c=>c.idx);packCount++;
+ if(reward)grant(cards);else save();
+ showPack(cards,reward)
+}
+const perkList=[
+ ['rush','⚡','스킬 충전 시간 −25%','#87eaff'],
+ ['speed','»','평타 간격 −20%','#9ff9b4'],
+ ['power','✦','평타 피해 +20%','#ffb88d'],
+ ['lucky','★','보상팩 네임드 20%','#ffdf76'],
+ ['guard','◆','받는 피해 −25%','#bcb1ff']
+];
+function currentPerk(){
+ return run?.pos===11&&trophyBook.wins>0&&perkList.find(p=>p[0]===run.perk)
+}
+function hasPerk(id){return currentPerk()?.[0]===id}
+function prepareRematch(){
+ if(run.pos!==11||!trophyBook.wins||currentPerk())return;
+ run.perk=pick(perkList.filter(p=>p[0]!==run.lastPerk))[0];save()
+}
+function consumePerk(){
+ if(run.perk){run.lastPerk=run.perk;delete run.perk}
+}
+function perkChip(){
+ const p=currentPerk();if(!p)return '';
+ return `<div class="rematchPerk" style="--buff:${p[3]}"><i>${p[1]}</i><small>이번 전투</small><b>${p[2]}</b></div>`
+}
+function initialCharge(){return hasPerk('rush')?2250:3000}
+function hitTaken(n){return hasPerk('guard')?Math.round(n*.75):n}
 const $main=$('main'),modal=$('#modal'),logoURL=logo(),wrappers=packs.map((a,i)=>foil(i)),key='suda26.gym.raid01',roles=['공격','방어','회복'],skills=['강타','방어','회복'],skillColor=['#ffac91','#8edaff','#80efbf'];
 const pic=(src,cls='')=>'<'+'img class="'+cls+'" src="'+src+'" alt="">';
 const btn=(id,s,cls='dark',attrs='')=>`<button class="${cls}" data-cmd="${id}" ${attrs}>${s}</button>`;
@@ -2087,8 +2311,9 @@ const relicHues=relicTypes.map(([id])=>id===8?'#a1eaff':id===12?'#d5acff':hues[i
 const lastRelic=relicTypes.length-1;
 function plateIndex(type){return relicTypes.findIndex(pair=>pair.includes(type))}
 let trophyBook={wins:0,pieces:[]},migratingPlates=false;
-function save(){try{localStorage.setItem(key,JSON.stringify({run,trophyBook:{...trophyBook,paired:true},tickets,sound,pace,seen:[...seen],album:[...album]}))}catch{}}
+function save(){try{localStorage.setItem(key,JSON.stringify({run,packCount,fragments,forged,recentIds,trophyBook:{...trophyBook,paired:true},tickets,sound,pace,seen:[...seen],album:[...album]}))}catch{}}
 try{let s=JSON.parse(localStorage.getItem(key));if(s){
+ readCollection(s);
  if(s.trophyBook){
   const old=[...new Set(s.trophyBook.pieces||[])].filter(t=>Number.isInteger(t)&&t>=0&&t<relicTypes.length);
   migratingPlates=!s.trophyBook.paired;
@@ -2101,6 +2326,10 @@ if(run){
  const syncCard=c=>({...heroes[c.idx],...(c.title?{title:c.title}:{}),copies:c.copies||0});
  run.party=run.party.map(syncCard);run.roster=(run.roster||run.party).map(syncCard);run.medals??=foes[run.pos].f-1;
  upgradeRaid();
+ let recovered=false;
+ for(const card of run.roster)if(card.copies>=rankCap){
+  addShard(card,card.copies-rankCap+1);card.copies=rankCap-1;recovered=true
+ }
  // A one-plate save can still have a sealed chest or an already read result.
  const single=Number.isInteger(run.drop);
  if(single){
@@ -2109,14 +2338,14 @@ if(run){
   run.drops=pending?drawRelics(trophyBook.pieces,id):[id];
   delete run.drop
  }
- upgradeFinale();if(migratingPlates||single)save()
+ upgradeFinale();if(migratingPlates||single||recovered)save()
 }
 function beep(f=500,d=.09,end=f*.7){
  if(!sound)return;try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume();let t=ctx.currentTime,o=ctx.createOscillator(),v=ctx.createGain();o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);v.gain.setValueAtTime(.033,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ctx.destination);o.start();o.stop(t+d)}catch{}
 }
 function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').classList.add('up');timer=setTimeout(()=>$('#toast').classList.remove('up'),2100)}
 function head(){
- $('header').innerHTML=`<div class="row brand">${ico('cookie')}<b>수다방 <span>2026</span></b></div><div class="hud">${btn('reset','<span>↺</span><b>리셋</b>','ui resetBtn','aria-label="진도 리셋" title="진도 리셋"')}${mode!=='home'&&!(trophyBook.wins&&mode==='map')?btn('home',ico('home'),'ui','aria-label="처음 화면"'):''}${btn('sound',ico(sound?'on':'off'),'ui','aria-label="효과음" aria-pressed="'+sound+'"')}${btn('help',ico('ask'),'ui','aria-label="게임 방법"')}</div>`
+ $('header').innerHTML=`<div class="row brand">${ico('cookie')}<b>수다방 <span>2026</span></b></div><div class="hud">${dexButton()}${btn('reset','<span>↺</span><b>리셋</b>','ui resetBtn','aria-label="진도 리셋" title="진도 리셋"')}${mode!=='home'&&!(trophyBook.wins&&mode==='map')?btn('home',ico('home'),'ui','aria-label="처음 화면"'):''}${btn('sound',ico(sound?'on':'off'),'ui','aria-label="효과음" aria-pressed="'+sound+'"')}${btn('help',ico('ask'),'ui','aria-label="게임 방법"')}</div>`
 }
 function show(v,html){
  let repeat=mode===v&&v==='fight',offset=window.scrollY;
@@ -2133,7 +2362,7 @@ function home(again=false){
  const p=packs[activePack()];show('home',`<section class="lobby"><h1 class="logo"><img alt="스킷몬스터" src="${logoURL}"></h1><div class="tag">${raidMode?'악타입 체육관 · 오토배틀':'악타입 체육관 러시'}</div>
  <div class="boosters">${displayPacks()}</div>
  <div class="packinfo">${btn('prev','◀','arrow','aria-label="이전 팩"')}<div class="prompt">${p[0]} 팩</div>${btn('next','▶','arrow','aria-label="다음 팩"')}</div>
- <div class="guarantee">${packHint()}</div><p class="lead">★ 네임드 10%</p>${tickets?'<div class="bank">남은 보상 팩 '+tickets+'개</div>':''}
+ <div class="guarantee">${packHint()}</div>${countdown(false)}${tickets?'<div class="bank">남은 보상 팩 '+tickets+'개</div>':''}
  ${btn('open','카드팩 뜯기 '+ico('go'),'primary openpack')}
  ${run?btn('resume',resumeText(),'resume'):''}</section>`)
 }
@@ -2142,45 +2371,22 @@ function openPack(){busy=true;$('.boosters').classList.add('rip');beep(130,.44,1
 function type(c){return `<span class="type" style="--h:${hues[c.t]}">${groups[c.t][0]}</span>`}
 function face(c){return `<div class="face" style="--h:${hues[c.t]}">${type(c)}${pic(fullSprite(c))}</div>`}
 
-const named=heroes.flatMap(c=>c.rare.map(title=>({...c,title})));
-function draw(reward=false){
- if(reward&&(mode!=='prize'||!tickets))return;
- const rare=rnd(10)===0?pick(named):null;
- const cards=rare?[rare]:[];
- function add(test=()=>true){
-  const pool=heroes.filter(c=>test(c)&&!cards.some(x=>x.idx===c.idx));
-  if(pool.length)cards.push(pick(pool))
- }
- if(!reward){
-  const matches=c=>c.t===activePack();
-  if(!cards.some(matches))add(matches);
-  for(let r of [0,1,2])if(!cards.some(c=>c.r===r))add(c=>c.r===r)
- }
- if(raidMode&&reward){
-  const current=c=>run.party.some(a=>a.idx===c.idx);
-  if(!cards.some(current))add(current)
- }
- while(cards.length<5)add();
- for(let i=cards.length-1;i>0;i--){let j=rnd(i+1);[cards[j],cards[i]]=[cards[i],cards[j]]}
- hand=cards;entry=[];
- if(reward)grant(cards);
- showPack(cards,reward)
-}
 let opening=null;
 function stars(c){
  const n=rankOf(c);
  return '<span class="rankStars" aria-label="별 '+n+'개">'+(n<=5?'★'.repeat(n):'★ × '+n)+'</span>'
 }
-function bigFace(card,owned,tag,initial){
+function bigFace(card,owned,tag,initial,shard){
  return `<span class="upFace">
  <span class="cardCrown">${stars(owned)}${type(card)}</span>
  ${pic(fullSprite(card),'fullArt')}
  <span class="cardCaption"><strong>${esc(card.title||card.name)}</strong>
  <span class="focusMeta"><small style="color:${skillColor[owned.r]}">${roleName(owned)}</small>${compactStats(owned,initial)}</span>
- <span class="flavor">${esc(card.desc)}</span></span>${prizeTag(tag)}</span>`
+ <span class="flavor">${esc(cardFlavor(card))}</span></span>${prizeTag(tag)}${shard?`<span class="shardNotice">${shardIcon()}<span>${esc(shard)}<b>조각 +1　${shardCount(shard)} / ${recipe}</b></span></span>`:''}</span>`
 }
 function prizeTag(tag){
  if(!tag)return '';
+ if(tag==='조각')return '<span class="ribbon shardMini">◆ +1</span>';
  return tag.startsWith('NEW')?'<span class="newBadge">NEW!</span>':'<span class="ribbon">승급!</span>'
 }
 function showPack(cards,reward=false){
@@ -2190,7 +2396,7 @@ function showPack(cards,reward=false){
  const label=reward?'미지의 팩':packs[activePack()][0]+' 팩';
  const color=reward?'#bb8aff':packs[activePack()][2];
  show('reveal',`<section class="unpack" style="--glow:${color}">
-  <div class="heading"><div class="eyebrow">✦　${label}　✦</div>
+  <div class="heading"><div class="eyebrow">✦　${label}　${packCount&&packCount%10===0?'10팩 보장':'✦'}</div>
   <h2>카드를 눌러 뒤집어 봐!</h2></div>
   <div class="tableCards">${cards.map((_,i)=>btn('turn-'+i,
    '<span class="cardSpin"><span class="covered"><i>✦</i></span></span>',
@@ -2218,7 +2424,7 @@ function turnCard(i){
  const {flipped,cards,reward}=opening,c=cards[i];
  if(!flipped.includes(i)){
   flipped.push(i);
-  seen.add(c.idx);if(c.title)album.add(c.title);
+  if(c.title)album.add(c.title);else seen.add(c.idx);
   save();paintCard(i,true);readCard(i);spotlight(i,true);beep(c.title?450:330+flipped.length*38,c.title?.38:.11,c.title?1830:820);return
  }
  readCard(i);spotlight(i)
@@ -2231,7 +2437,8 @@ function readCard(i){
  if(c){
   const owned=reward?run.roster.find(a=>a.idx===c.idx):c;
   
-  panel.innerHTML=`<div class="line">${type(c)}<b>${c.name}</b><small style="color:${skillColor[c.r]}">${roleName(c)}</small>${compactStats(owned,!reward)}${count}</div><p>${esc(c.desc)}</p>`
+  const shard=reward&&run.added[i][2];
+  panel.innerHTML=`<div class="line">${type(c)}<b>${c.name}</b><small style="color:${skillColor[c.r]}">${roleName(c)}</small>${compactStats(owned,!reward)}${count}</div><p>${esc(cardFlavor(c))+(shard?'　·　'+esc(shard)+' 조각 +1':'')}</p>`
  }else panel.innerHTML='<div class="line"><b>어떤 카드부터 열어 볼까?</b>'+count+'</div><p>원하는 순서대로 한 장씩 눌러 줘.</p>';
  button.disabled=!complete;
  button.innerHTML=complete?(reward?afterPrizeLabel():'파트너 고르기')+' '+ico('go'):'남은 카드 '+(cards.length-flipped.length)+'장';
@@ -2266,7 +2473,7 @@ function spotlight(i,first=false){
  art.style.setProperty('--tone',c.title?'#ffdd65':hues[c.t]);
  const cover=b.querySelector('.covered').cloneNode(true);
  const owned=opening.reward?run.roster.find(a=>a.idx===c.idx):c;
- art.innerHTML=bigFace(c,owned,opening.reward?run.added[i][1]:'',!opening.reward);
+ art.innerHTML=bigFace(c,owned,opening.reward?run.added[i][1]:'',!opening.reward,opening.reward?run.added[i][2]:null);
  const face=art.firstElementChild;
  art.style.setProperty('--glow',getComputedStyle(b).getPropertyValue('--glow'));
  art.append(cover,face);
@@ -2276,8 +2483,8 @@ function spotlight(i,first=false){
  const dx=rect.left+rect.width/2-end.left-end.width/2;
  const dy=rect.top+rect.height/2-end.top-end.height/2;
  const scale=rect.width/end.width;
- const promote=first&&opening.reward&&rankOf(owned)>1&&!run.added[i][1].startsWith('NEW');
- const duration=2050+(promote?280:0)+Math.max(0,c.desc.length-14)*36+(c.title?250:0);
+ const promote=first&&opening.reward&&rankOf(owned)>1&&run.added[i][1]==='승급!';
+ const duration=2050+(promote?280:0)+Math.max(0,cardFlavor(c).length-14)*36+(c.title?250:0);
  node.addEventListener('click',()=>{if(elapsed>(promote?1410:370))elapsed=Math.max(elapsed,duration-300)});
  const glint=first&&c.title?glintLayer(node,art):null;
  const levelUp=promote?promotion(node,art,owned,!!c.title):null;
@@ -2311,15 +2518,16 @@ function spotlight(i,first=false){
 
 function roundOf(){return foes[run.pos].f}
 function group(f){return foes.map((a,i)=>({a,i})).filter(x=>x.a.f===f)}
-function rankOf(c){return 1+(c.copies||0)}
+function rankOf(c){return Math.min(rankCap,1+(c.copies||0))}
 function bonus(){return run.medals+run.fallen*2}
 function hpMax(){return 45+4*run.fallen}
 function health(c){return run.vitals[c.idx]}
 function living(){return run.party.filter(c=>health(c)>0)}
-function autoPeriod(c){return 1090+((c.idx*29+11)%53)*20}
+function basePeriod(c){return 1090+((c.idx*29+11)%53)*20}
+function autoPeriod(c){return Math.round(basePeriod(c)*(hasPerk('speed')?.8:1))}
 function periodLabel(c){return (autoPeriod(c)/1000).toFixed(2)+'초'}
-function recharge(c){return [6000,8000,7000][c.r]}
-function normalHit(c,extra=bonus()){return plateBoost(c)+ [9,8,7][c.r]+Math.round((autoPeriod(c)-1600)/270)+(c.title?2:0)+2*(rankOf(c)-1)+extra}
+function recharge(c){return [6000,8000,7000][c.r]*(hasPerk('rush')?.75:1)}
+function normalHit(c,extra=bonus()){const n=plateBoost(c)+ [9,8,7][c.r]+Math.round((basePeriod(c)-1600)/270)+(c.title?2:0)+2*(rankOf(c)-1)+extra;return hasPerk('power')?Math.round(n*1.2):n}
 function activeName(c){return ['발사','보호막','회복'][c.r]}
 function skillPower(c){return normalHit(c)*4+[28,4,6][c.r]}
 function leaders(){return run.slots.map(id=>run.party.find(c=>c.idx===id))}
@@ -2455,6 +2663,7 @@ function packShop(){
  show('prize',`<section class="bounty panel" role="dialog" aria-labelledby="chestTitle">
   <div class="heading"><div class="eyebrow">★　${heading}　★</div><h2 id="chestTitle">${title}</h2></div>
   ${btn('unseal',tray,'treasure','aria-label="상자 열기"')}
+  ${countdown(true)}
   ${btn('unseal','미지의 팩 열기 '+ico('go'),'primary')}
  </section>`)
 }
@@ -2467,8 +2676,9 @@ function unseal(){
 function joinCard(c){
  const old=run.roster.find(x=>x.idx===c.idx);
  if(old){
-  old.copies=rankOf(old);
   if(c.title)old.title=c.title;
+  if(rankOf(old)>=rankCap)return [c.idx,'조각',addShard(c)];
+  old.copies=rankOf(old);
   return [c.idx,'승급!']
  }
  run.roster.push({...c});run.vitals[c.idx]=hpMax();
@@ -2476,7 +2686,7 @@ function joinCard(c){
 }
 function grant(cards){
  if(!tickets||mode!=='prize')return;
- tickets--;
+ tickets--;consumePerk();
  const added=cards.map(joinCard);
  const reveal={flipped:[],cards:cards.map(c=>[c.idx,c.title||''])};
  Object.assign(run,{phase:'loot',added,next:run.phase==='reward',reveal});save()
@@ -2510,10 +2720,11 @@ function wonFight(){
 function defeat(){
  if(run.loss)return;
  const first=group(roundOf())[0].i;
- const c=rnd(10)===0?pick(named):pick(heroes);
- seen.add(c.idx);if(c.title)album.add(c.title);
- const [idx,tag]=joinCard(c);
- run.loss={idx,tag};run.pos=first;run.phase='fail';
+ const c=rnd(10)===0?selectNamed():pickStandard(heroes,true);
+ consumePerk();
+ if(c.title)album.add(c.title);else seen.add(c.idx);
+ const [idx,tag,shard]=joinCard(c);
+ run.loss={idx,tag,shard};run.pos=first;run.phase='fail';
  delete run.reviewed;delete run.raid;revive();save()
 }
 function result(fresh=false){
@@ -2522,10 +2733,10 @@ function result(fresh=false){
  const c=run.party.find(c=>c.idx===run.loss.idx);
  show('fail',`<section class="recovery">
  <div class="heading"><div class="eyebrow">${roundOf()}라운드</div><h2>전원 기절…</h2></div>
- <div class="focusCard ${c.title?'jack':''}" style="--tone:${c.title?'#ffcf4f':hues[c.t]}">${bigFace(c,c,run.loss.tag,false)}</div>
+ <div class="focusCard ${c.title?'jack':''}" style="--tone:${c.title?'#ffcf4f':hues[c.t]}">${bigFace(c,c,run.loss.tag,false,run.loss.shard)}</div>
  ${btn('retry',(run.pos===11?'포덕 재도전':roundOf()+'라운드 처음부터')+' '+ico('go'),'primary')}</section>`);
  if(fresh&&c.title)rareOnLoss();
- if(fresh&&rankOf(c)>1&&!run.loss.tag.startsWith('NEW')){
+ if(fresh&&rankOf(c)>1&&run.loss.tag==='승급!'){
   const parent=$('.recovery'),art=parent.querySelector('.focusCard');
   const levelUp=promotion(parent,art,c,!!c.title);
   playFrames(2080,levelUp,art,1)
@@ -2699,7 +2910,7 @@ async function castScene(field,units,pi,actor,impact){
  const origin=allies[pi],target=boss;
  const livingPos=allies.filter(p=>health(run.party[p.i])>0);
  const lineText=actor.choices?.length?pick(actor.choices):actor.q;
- const quote=lineText==='(엄지척이모티콘)'?'👍':lineText;
+ const quote=['(엄지척이모티콘)','(따봉이모티콘)'].includes(lineText)?'👍':lineText;
  const tint=heal?'#5dfdb0':support?'#69dfff':'#ffc456';
  const light=heal?'#f7ffaf':support?'#dafeff':'#fff9cc';
  const shadow=heal?'#085647':support?'#182b71':'#672249';
@@ -3211,7 +3422,7 @@ function resetDialog(){
 function eraseProgress(){
  if(!modal.open||!$('.resetOptions'))return;
  const full=$('input[name=wipe]:checked').value==='all';
- if(full){seen.clear();album.clear();tickets=0;trophyBook={pieces:[],wins:0}}
+ if(full){seen.clear();album.clear();packCount=0;recentIds=[];fragments={};forged={};tickets=0;trophyBook={pieces:[],wins:0}}
  if(trophyBook.wins){if(!['reward','loot','sealed','won'].includes(run.phase)){run.phase='map';delete run.drops}revive();delete run.raid;delete run.loss;delete run.reviewed}else run=null;
  picks=[];chosen=1;hand=[];entry=[];redraw=true;log='';reaction='';
  modal.close();save();home();toast(full?'게임 기록을 모두 지웠어.':trophyBook.wins?'이번 전투를 초기화했어.':'이번 모험을 초기화했어.')
@@ -3224,7 +3435,7 @@ function bossDamage(){return [6,6,7,7,7,8,8,8,9,9,9,11+Math.floor(trophyBook.win
 function raidSetup(){
  const n=run.party.length;
  delete run.reviewed;run.enemy=bossMax();run.phase='fight';run.last=0;
- run.raid={ms:0,atk:run.party.map((c,i)=>850+autoPeriod(c)*.28+i*820/n),enemyAt:2780,swings:0,burstAt:6200,bursts:0,readyAt:[3000,3000,3000],uses:[0,0,0],casts:0,immuneUntil:0}
+ run.raid={ms:0,atk:run.party.map((c,i)=>850+autoPeriod(c)*.28+i*820/n),enemyAt:2780,swings:0,burstAt:6200,bursts:0,readyAt:Array(3).fill(initialCharge()),uses:[0,0,0],casts:0,immuneUntil:0}
 }
 function chooseZone(coords,count){
  const alive=coords.map((_,i)=>i).filter(i=>health(run.party[i])>0);
@@ -3321,9 +3532,9 @@ function raidBattle(){
    skill.classList.toggle('ready',!skill.disabled);
    skill.classList.toggle('empty',!health(c));
    skill.querySelector('small').textContent=!health(c)?'기절':paused?'정지':wait?timer(wait):casting?'준비':'터치!';
-   skill.querySelector('.chargeFill').style.height=health(c)?clamp(100*(1-wait/(r.uses[i]?recharge(c):3000)),0,100)+'%':'0'
+   skill.querySelector('.chargeFill').style.height=health(c)?clamp(100*(1-wait/(r.uses[i]?recharge(c):initialCharge())),0,100)+'%':'0'
   });
-  $('.readyNote').textContent=guardsVisible()?'보호막 '+timer(r.immuneUntil-r.ms):buttons.some(b=>!b.disabled)?'빛나는 스킬을 눌러 줘!':'스킬 충전 중'
+  $('.readyNote').textContent=guardsVisible()?'보호막 '+timer(r.immuneUntil-r.ms):currentPerk()?currentPerk()[1]+' '+currentPerk()[2]:buttons.some(b=>!b.disabled)?'빛나는 스킬을 눌러 줘!':'스킬 충전 중'
  }
  function normal(i){
   const c=run.party[i];if(!health(c))return;
@@ -3357,7 +3568,7 @@ function raidBattle(){
   if(!area)area=chooseZone(coords,r.swings);
   if(!area)return;
   bump(enemy,(area.x-50)*.22,13);
-  damageParty(area.hits,bossDamage());beep(164,.13,51);
+  damageParty(area.hits,hitTaken(bossDamage()));beep(164,.13,51);
   const splash=zone.cloneNode(false);splash.className='zoneMark impactZone';field.append(splash);
   setTimeout(()=>splash.remove(),380);
   r.swings++;r.enemyAt=r.ms+attackGap();clearZone()
@@ -3380,7 +3591,7 @@ function raidBattle(){
   function impact(wave){
    if(enemyCast){
     // Three real hits, with the same total damage and one cooldown per cast.
-    const total=bossDamage()+3;
+    const total=hitTaken(bossDamage()+3);
     const portion=Math.floor(total*(wave+1)/3)-Math.floor(total*wave/3);
     damageParty(run.party.map((_,i)=>i),portion,wave);
     if(wave===2){
@@ -3701,11 +3912,13 @@ function inspectPiece(t){
 }
 function rematchHome(){
  const ready=run.phase==='map',n=trophyBook.pieces.length;
+ if(ready)prepareRematch();
  const collection=btn('book',`<span class="line"><b>26년도의 조각</b><strong class="gold">${n} / ${relicTypes.length}　›</strong></span><span class="gems26">${relicTypes.map((_,t)=>trophyBook.pieces.includes(t)?pic(plateArt[t]):'<i>?</i>').join('')}</span>`,'case26');
  show(ready?'map':'home',`<section class="rematch panel">
  <div class="titlebar"><h2>최후의 성</h2><strong class="gold">${trophyBook.wins}승</strong></div>
  <div class="fort26">${pic(stage(5,true),'fortBG')}${pic(fullSprite(foes[11]),'portrait26')}
  <div><h2>포덕</h2>${ready?'HP '+bossMax():''}</div></div>
+ ${ready?perkChip():''}
  ${ready?btn('choosePartner',companionIcon(),'teamLink fieldLink','aria-label="파트너 바꾸기"'):''}
  ${ready?btn('fight','포덕 재도전 · '+(trophyBook.wins+1)+'차전 '+ico('go'),'primary'):btn('resume',resumeText(),'primary')}
  ${collection}
@@ -3916,6 +4129,82 @@ async function openRelic(){
   }
  }
 }
+// Normal portraits and each named edition have separate discovery records.
+const catalogue=heroes.concat(named);
+let shelf='all',shelfScroll=0;
+function dexButton(){
+ const canBuild=named.some(c=>shardCount(c.title)>=recipe);
+ return btn('dex','<svg viewBox="0 0 22 22" aria-hidden="true"><path fill="#ffc24d" d="M1 3h7v2h6V3h7v15h-7v2H8v-2H1z"/><path fill="#fff6bd" d="M3 1h5v2h2v13H8v-2H3zm16 0h-5v2h-2v13h2v-2h5z"/><path fill="#945239" d="M4 5h4v2H4zm10 0h4v2h-4zM4 9h4v2H4zm10 0h4v2h-4z"/></svg>도감'+(canBuild?'<i></i>':''),'ui dexBtn','aria-label="캐릭터 도감"')
+}
+function shardIcon(){
+ return '<svg class="shardIcon" viewBox="0 0 24 26" aria-hidden="true"><path fill="#673584" d="M2 8 15 0l8 9-3 11L8 26z"/><path fill="#fc8e41" d="M3 9 15 1l7 8-3 10-11 5z"/><path fill="#ffde70" d="M3 9 15 1l-2 11-5 12z"/><path fill="#fff9c1" d="M15 1l7 8-9 3z"/><path fill="#fff" d="M7 4h2v3h3v2H9v3H7V9H4V7h3z"/></svg>'
+}
+function showDex(tab='all',restore=false){
+ if(!restore)shelfScroll=0;
+ shelf=tab;
+ const total=catalogue.filter(discovered).length,shine=named.filter(discovered).length;
+ const rows=groups.map(([type],t)=>{
+  const members=catalogue.filter(c=>c.t===t&&(tab==='all'||tab==='seen'&&discovered(c)||tab==='gold'&&c.title||tab==='parts'&&c.title&&shardCount(c.title)));
+  if(!members.length)return '';
+  const ids=members.map(c=>catalogue.indexOf(c));
+  const cells=ids.map(i=>{
+   const c=catalogue[i],known=discovered(c),gold=!!c.title,amount=gold?shardCount(c.title):0;
+   const label=known?esc(c.title||c.name):'???';
+   const badge=gold?'<span class="foilStar">✦</span>':'';
+   const stock=amount?`<small class="shardStock ${amount>=recipe?'canForge':''}">${shardIcon()}${amount>=recipe?'제작':amount+' / '+recipe}</small>`:'';
+   return btn('entry-'+i,`${badge}<span class="dexImage">${pic(sprite(c))}${known?'':'<i>?</i>'}</span><span class="dexName">${label}</span>${stock}`,'dexCell'+(gold?' foil':'')+(known?' known':' masked'),`aria-label="${known?label:gold?'미발견 네임드':'미발견 카드'}${amount?' 조각 '+amount+'개':''}" ${known||amount?'':'disabled'}`)
+  }).join('');
+  return `<section style="--tint:${hues[t]}"><div class="dexType"><b>${type} 타입</b><span>${members.filter(discovered).length} / ${members.length}</span></div><div class="dexGrid">${cells}</div></section>`
+ }).join('');
+ const empty=tab==='parts'?'26성 이후 중복 카드는 네임드 조각으로 바뀌어.<br>같은 조각 26개를 모으면 한 장을 만들 수 있어.':'카드를 뒤집으면 여기에 기록돼.';
+ const tabs=[['all','전체'],['seen','발견'],['gold','네임드'],['parts','조각']].map(([id,text])=>btn('filter-'+id,text,'dexFilter',`aria-pressed="${tab===id}"`)).join('');
+ popup('캐릭터 도감',`<div class="dexStats"><span>발견 <strong>${total} / ${catalogue.length}</strong></span><span>✦ 네임드 <strong>${shine} / ${named.length}</strong></span></div>
+ <div class="dexLine"><i style="width:${100*total/catalogue.length}%"></i></div>
+ <div class="dexTabs">${tabs}</div><div class="dexScroll">${rows||'<p class="emptyDex">'+empty+'</p>'}</div>`);
+ modal.classList.add('dexModal');
+ $('.dexScroll').scrollTop=shelfScroll
+}
+function dexDetail(i,crafted=false){
+ const c=catalogue[i];if(!c)return;
+ const known=discovered(c),n=c.title?shardCount(c.title):0;
+ if(!known&&!n)return;
+ if($('.dexScroll'))shelfScroll=$('.dexScroll').scrollTop;
+ const owned=run?.roster.find(x=>x.idx===c.idx);
+ const ready=run?.phase==='map';
+ const card={...c,copies:owned?.copies||0};
+ const equipped=owned?.title===c.title;
+ const grade=owned?stars(card):'';
+ let action='';
+ if(c.title&&n){
+
+  action=`<div class="forgeLine">${shardIcon()}<b>${n} / ${recipe}</b>${btn('forge-'+i,!ready?'맵에서 제작 가능':'네임드 제작','primary',n<recipe||!ready?'disabled':'')}</div>`
+ }
+ if(known&&owned&&ready&&!equipped&&c.title)action+=btn('equip-'+i,'이 모습으로 출전','primary equipNamed');
+ popup(crafted?'네임드 획득!':known?'카드 상세':'네임드 조각',`<div class="dexFocus ${c.title?'foil':''} ${crafted?'forged':''}" style="--tint:${hues[c.t]}">
+ <div class="dexHero ${known?'':'masked'}">${pic(known?fullSprite(c):sprite(c))}${known?'':'<i>?</i>'}</div>
+ <div class="dexMeta">${type(c)}${known?grade:''}</div><h3>${known?esc(c.title||c.name):'???'}</h3>
+ ${known?`<p>${esc(cardFlavor(c))}</p>${c.title&&forged[c.title]?'<small class="craftRecord">제작 '+forged[c.title]+'장</small>':''}<div class="dexRole">${roleName(card)} ${compactStats(card,!run)}</div>`:''}
+ </div>${action}${btn('shelf','도감으로','dark dexReturn')}`);
+ modal.classList.add('dexDetail')
+}
+function wearNamed(i){
+ const c=catalogue[i];
+ if(!c?.title||!discovered(c)||run?.phase!=='map')return;
+ const owned=run.roster.find(x=>x.idx===c.idx);if(!owned)return;
+ owned.title=c.title;save();modal.close();map()
+}
+function forgeNamed(i){
+ const c=catalogue[i];
+ if(!c?.title||shardCount(c.title)<recipe||run?.phase!=='map')return;
+ const old=run.roster.find(x=>x.idx===c.idx);
+ fragments[c.title]-=recipe;
+ forged[c.title]=(forged[c.title]||0)+1;
+ // A new edition can be unlocked even if the shared character is capped.
+ if(old&&rankOf(old)>=rankCap)old.title=c.title;
+ else joinCard(c);
+ album.add(c.title);save();beep(610,.38,1720);
+ map();dexDetail(i,true)
+}
 function popup(title,content,wide=false){
  modal.className=wide?'wide':'';
  modal.innerHTML=`<div class="titlebar"><h2 id="dialogTitle">${title}</h2>${btn('close',ico('close'),'ui','aria-label="닫기"')}</div>`+content;
@@ -3925,14 +4214,20 @@ function help(){popup('게임 방법',`<div class="help">
  <h3>1　전원 출전</h3><p>팩에서 나온 다섯 명이 함께 싸워. 같은 역할도 중복해서 세 명을 고를 수 있어. 선택한 순서대로 스킬 버튼이 배치돼. 보스마다 파트너를 바꿀 수 있어. 카드는 초당 평타 피해가 높은 순으로 나와. 다른 동료들도 자기 주기에 맞춰 자동으로 공격해.</p>
  <h3>2　스킬</h3><p>버튼이 차올라 빛나면 눌러 줘. 첫 충전은 3초야. 이후 발사 6초, 보호막 8초, 회복 7초마다 각각 다시 쓸 수 있어. 발사는 큰 피해를 주고, 보호막은 2초 동안 전원을 무적으로 만들어. 회복은 살아 있는 동료의 HP를 채워. 기절한 멤버는 공격할 수 없어.</p>
  <h3>3　보스 공격</h3><p>평타는 붉은 원 안의 동료들을 공격해. 보스의 스킬이 충전되면 메테오가 세 번 떨어져. 살아 있는 동료가 모두 맞아. 포덕은 체력이 절반 아래로 떨어지면 공격이 빨라져.</p>
- <h3>4　라운드 돌파</h3><p>상대를 이기면 생존 멤버가 HP 15를 회복해. 1~4라운드를 깨면 모두 살아나고 공격 +1과 미지의 팩을 받아. 새 동료는 자동 합류하고, 중복은 별이 하나 늘고 평타가 2 강해져. 네임드 확률은 팩마다 10%야.</p>
- <h3>5　재도전</h3><p>전멸하면 카드 한 장을 받고 이번 라운드의 첫 보스부터 다시 싸워. 전원 최대 HP가 4, 공격력이 2 올라가.</p><h3>6　26년도의 조각</h3><p>포덕을 이길 때마다 미지의 팩을 하나 받아. 팩을 연 뒤 상자에서 일반 조각 두 개 또는 얼음·고스트 한 개가 나와. 순서는 무작위야. 같은 속성 동료의 공격력이 3 올라가고, 얼음·고스트는 두 속성에 모두 적용돼. 마지막 상자에는 악·벌레만 들어 있어. 열두 조각을 다 모으면 편지가 도착해. 첫 승리 뒤에는 포덕한테만 다시 도전할 수 있어. 이길 때마다 포덕이 조금씩 강해져.</p></div>`)}
+ <h3>4　라운드 돌파</h3><p>상대를 이기면 생존 멤버가 HP 15를 회복해. 1~4라운드를 깨면 모두 살아나고 공격 +1과 미지의 팩을 받아. 새 동료는 자동 합류하고, 중복은 별이 하나 늘고 평타가 2 강해져. 네임드 기본 확률은 팩당 10%야. 시작팩과 보상팩을 합쳐 매 10번째 팩은 미발견 카드나 네임드를 한 장 이상 보장해. 일반 카드를 다 발견한 뒤에는 10번째 팩에 네임드가 반드시 나와.</p>
+ <h3>5　재도전</h3><p>전멸하면 카드 한 장을 받고 이번 라운드의 첫 보스부터 다시 싸워. 전원 최대 HP가 4, 공격력이 2 올라가.</p><h3>6　26년도의 조각</h3><p>포덕을 이길 때마다 미지의 팩을 하나 받아. 팩을 연 뒤 상자에서 일반 조각 두 개 또는 얼음·고스트 한 개가 나와. 순서는 무작위야. 같은 속성 동료의 공격력이 3 올라가고, 얼음·고스트는 두 속성에 모두 적용돼. 마지막 상자에는 악·벌레만 들어 있어. 열두 조각을 다 모으면 편지가 도착해. 첫 승리 뒤에는 포덕한테만 다시 도전할 수 있어. 이길 때마다 포덕이 조금씩 강해져. 재도전할 때마다 이번 전투에만 적용되는 강화 효과가 하나 붙어.</p><h3>7　도감과 조각</h3><p>같은 캐릭터는 네임드와 별을 공유해. 26성 이후 중복 한 장당 네임드 조각 한 개를 받아. 전용 네임드가 있으면 그중 한 종류, 없으면 전체 네임드 중 한 종류야. 같은 조각 26개를 모으면 맵에서 도감의 조각 탭을 열어 해당 카드를 만들 수 있어.</p></div>`)}
 function confirmGame(title,txt,id){popup(title,`<div class="help"><p>${txt}</p></div><div class="actions">${btn('close','취소')}${btn(id,'계속','primary')}</div>`)}
 function command(str){
  if(busy)return;
  const [action,val]=str.split('-'),i=Number(val);
  if(action!=='sound'&&action!=='beamSkill')beep(570,.05,470);
  switch(action){
+ case 'dex':return showDex();
+ case 'filter':return showDex(val);
+ case 'entry':return dexDetail(i);
+ case 'forge':return forgeNamed(i);
+ case 'equip':return wearNamed(i);
+ case 'shelf':return showDex(shelf,true);
  case 'reset':return resetDialog();
  case 'erase':return eraseProgress();
  case 'pace':pace=pace===1?2:1;save();$('[data-cmd=pace]').textContent='×'+pace;return;
