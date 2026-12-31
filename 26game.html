@@ -988,8 +988,8 @@ dialog.dexModal[open]{display:flex;flex-direction:column;max-height:91svh;height
 .dexStats span+span{color:#ffd97f}.dexStats strong{padding-left:.26em;color:#fff6d2;font-family:Arial,sans-serif}
 .dexLine{border-radius:6px;padding:2px;margin-top:7px;background:#0b0923;box-shadow:0 1px #746298}
 .dexLine i{display:block;height:5px;background:linear-gradient(90deg,#7bd8ff,#bc90ff,#ffe27a);border-radius:5px}
-.dexTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0 3px}
-.dexFilter{font-size:clamp(12px,4cqw,16px);font-weight:900;padding:7px 2px;min-height:34px;background:#35295a;border-radius:6px;border:1px solid #61528b;color:#c9bfea}
+.dexTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 3px}
+.dexFilter{font-size:clamp(11px,3.65cqw,15px);font-weight:900;padding:7px 2px;min-height:34px;background:#35295a;border-radius:6px;border:1px solid #61528b;color:#c9bfea}
 .dexFilter[aria-pressed=true]{color:#3c1c3a;background:linear-gradient(#ffe38c,#ffc343);border-color:#fff3bd;box-shadow:0 2px #994c32}
 .dexScroll{overscroll-behavior:contain;overflow:auto;padding:2px 5px 18px;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#62578e transparent}
 .dexType{display:flex;align-items:center;gap:9px;color:var(--tint);margin:14px 0 8px;line-height:1.2;letter-spacing:-.03em;font-size:clamp(14px,4.7cqw,19px)}
@@ -1032,6 +1032,51 @@ dialog.dexModal[open]{display:flex;flex-direction:column;max-height:91svh;height
 .upFace .shardNotice b{display:block;font-size:4.65cqw;color:#ffe07d;margin-top:1.1cqw}.shardNotice .shardIcon{width:8cqw;height:9cqw}
 .upFace .ribbon.shardMini{border-color:#ffce61;background:#613137;color:#ffe69d}
 @keyframes shardIn{from{opacity:0;transform:translateY(12px) scale(.73)}to{opacity:1;transform:none}}
+
+.unpack [data-cmd=turnAll] small{background:#77371224;display:inline-block;padding:2px 8px;border-radius:12px;font-size:.75em;margin-left:5px;vertical-align:middle}
+.onTable.quickFlip .upFace:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:quickShine .48s calc(.21s + var(--stagger)) both}
+.onTable.quickFlip.jack .upFace:after{animation:quickGold .9s calc(.22s + var(--stagger)) both}
+@keyframes quickShine{from{background:#fff6bf8a;box-shadow:0 0 20px #fff0b0}to{background:transparent;box-shadow:none}}
+@keyframes quickGold{0%{box-shadow:0 0 34px 9px #fffbb5,inset 0 0 55px #fff9c5}60%{box-shadow:0 0 19px 4px #ffba29,inset 0 0 8px #ffec85}100%{box-shadow:0 0 9px #ffcb49}}
+
+.partnerMenu .partnerFoot{display:grid;grid-template-columns:1fr 1fr 1.14fr;gap:6px}
+.partnerMenu .partnerFoot button{font-size:clamp(13px,3.75vw,17px);padding:7px 2px 10px;min-width:0;white-space:nowrap;letter-spacing:-.055em;align-self:stretch}
+.partnerMenu .autoPick{background:linear-gradient(#6c51b9,#47328c);border:2px solid #ae9afa;box-shadow:inset 0 2px #9774dc,inset 0 -4px #382366,0 3px #130d2f;color:#fffbef;border-radius:9px;font-weight:900}
+.autoPick span{color:#ffe470;margin-right:1px}
+.partnerMenu .autoPick:active{transform:translateY(2px);filter:brightness(1.23)}
+@media(max-width:360px){.partnerMenu .partnerFoot{gap:4px}.partnerMenu .partnerFoot button{font-size:12px}}
+
+.bossRegion{display:inline-block;color:#ffbcde;margin:9px auto 0;font-size:14px}
+.dexFilter[data-cmd=filter-dark]{color:#ffa0b7}
+.dexFilter[data-cmd=filter-dark][aria-pressed=true]{background:linear-gradient(#ffb4c2,#ff7291);color:#381233;border-color:#ffc2c5}
+.dexCell.bossCell.masked{background:radial-gradient(#492745,#271930);border-color:#733e65}
+.settlement{width:100%;max-height:calc(100svh - 91px);display:flex;flex-direction:column;gap:13px;padding:clamp(12px,4vw,20px);container-type:inline-size}
+.settlement h2{font-size:clamp(23px,7.4cqw,34px);letter-spacing:-.04em;color:#fff0c0}
+.settlement h2 strong{color:#ffcf4e;text-shadow:0 0 19px #ffac3899}
+.settlement p{margin:0;text-align:center;font-size:clamp(13px,4.1cqw,17px);word-break:keep-all;line-height:1.55;color:#e4dbff}
+.settledList{overflow:auto;min-height:0;display:grid;gap:6px;scrollbar-width:thin}
+.settledRow{display:grid;align-items:center;grid-template-columns:18% 1fr auto;padding:9px 8px;gap:7px;text-align:left;background:linear-gradient(120deg,#3a2b60,#221c3d);border:1px solid #574774;border-radius:8px}
+.settledRow img{width:100%;image-rendering:pixelated}
+.settledRow b{font-size:clamp(14px,4.65cqw,19px)}
+.settledRow span,.settledRow small{font-size:clamp(11px,3.8cqw,15px);letter-spacing:-.03em}
+.settledRow span{display:block;color:#e0d0ff;margin-top:4px}
+.settledRow small,.settledRow strong{color:#ffde85;font-weight:900}
+.settledRow strong{font:bold clamp(16px,5.2cqw,22px) Arial}
+.settlement .primary{width:100%;flex-shrink:0}
+.rematchPerk.growBar{display:grid;grid-template-columns:1fr;gap:4px;padding:6px 4px 7px;box-shadow:0 3px #0c0923}
+.growthNow,.growthTotals{display:flex;justify-content:center;align-items:center;gap:7px}
+.growthNow small{color:#e8dcff}
+.growthTotals{justify-content:space-evenly;gap:0;font-size:clamp(11px,3.2vw,14px);font-family:Arial,'Malgun Gothic',sans-serif;line-height:1.2;font-weight:900}
+.growthTotals span{white-space:nowrap;padding:2px 3px;letter-spacing:-.04em}
+.growthTotals .latestGain{border-radius:4px;background:#ffffff20;text-shadow:0 0 10px currentColor}
+.growthInfo{margin:10px 0 3px;display:grid;gap:7px}
+.gainRow{display:grid;grid-template-columns:25px 1fr auto;gap:6px;align-items:center;padding:10px 6px;border:1px solid #50436f;border-radius:9px;background:#1a1437;text-align:left}
+.gainRow i,.gainRow strong{font:900 19px Arial;color:var(--buff);text-align:center}
+.gainRow b{font-size:15px;color:#f9f4ff}
+.gainRow small{display:block;margin-top:4px;font-size:12px;line-height:1.4;word-break:keep-all;color:#d2c9eb}
+.growthInfo p{margin:5px auto 0;font-size:13px;line-height:1.5;word-break:keep-all;color:#e4dff9}
+@media(max-height:735px){.rematchPerk.growBar{gap:1px;padding:3px 2px}.rematch .fort26{height:20svh}}
+@media(max-height:620px){.rematch .fort26{height:16svh}.rematch.panel .fieldLink{padding-block:0}.rematch .case26{padding-block:4px}.rematch .epilogue button{padding:2px 6px}body[data-view=map] .rematch{gap:5px}}
 
 </style>
 <canvas id="sky" aria-hidden="true"></canvas><div id="spark" aria-hidden="true"></div>
@@ -1553,7 +1598,7 @@ heroes=[
  },
  {
   "name": "모모",
-  "q": "(작성중)",
+  "q": "리냐오빠는 흰 피부가 어울리는데ㅠ",
   "r": 2,
   "pet": "bear",
   "rare": [],
@@ -1664,7 +1709,8 @@ heroes=[
   "t": 2,
   "choices": [
    "정신 꺾어진?",
-   "나는 존예를 보면 침을 흘리는 습관이 있어"
+   "나는 존예를 보면 침을 흘리는 습관이 있어",
+   "맛점(사진)"
   ]
  },
  {
@@ -1742,7 +1788,11 @@ heroes=[
   ],
   "desc": "인생은 맛있는 것과 스파이시한 썰과 좋은 사람 만나라고 있는 것",
   "idx": 16,
-  "t": 4
+  "t": 4,
+  "choices": [
+   "칠리에 찍어먹어도 마싯서요",
+   "벌나무즙 다버림 ㅠ"
+  ]
  },
  {
   "name": "됴됴",
@@ -1936,7 +1986,7 @@ heroes=[
  },
  {
   "name": "셔리",
-  "q": "(작성중)",
+  "q": "일해야하는데 뿌냥이가 날 가만두지 않아..",
   "r": 0,
   "pet": "cat",
   "rare": [],
@@ -2195,13 +2245,38 @@ function redrawOffer(){
 
 
 const raidMode=true;
-const cardFlavor=c=>c.title?'(미정)':c.desc;
-const named=heroes.flatMap(c=>c.rare.map(title=>({...c,title,desc:'(미정)'})));
-const rankCap=26,recipe=26;
+const namedFlavors={
+ "여신 히비": "히멘"
+};
+const battleLines={
+ "포덕": [
+  "나는.. 읽기 쉬운 마음이야..",
+  "죄송합니다",
+  "지헌아 사랑해!",
+  "벌나무즙 진짜 좋아요"
+ ],
+ "취미광인 요치": [
+  "발효..",
+  "풀소유의 삶.."
+ ],
+ "여신 히비": [
+  "경배하라"
+ ]
+};
+function battleLine(c){
+ const variants=battleLines[c.title||(c.evil?c.name:"")]||c.choices;
+ return variants?.length?pick(variants):c.q
+}
+const cardFlavor=c=>c.title?(namedFlavors[c.title]||'(미정)'):c.desc;
+const named=heroes.flatMap(c=>c.rare.map(title=>({...c,title,desc:namedFlavors[title]||'(미정)'})));
+const rankCap=10,recipe=26;
+let upgradeReceipt=null,encounters=new Set();
 let packCount=0,fragments={},forged={},recentIds=[];
 const discovered=c=>c.title?album.has(c.title):seen.has(c.idx);
 const shardCount=title=>fragments[title]||0;
 function readCollection(s){
+ if(Array.isArray(s.upgradeReceipt)&&s.upgradeReceipt.length)upgradeReceipt=s.upgradeReceipt;
+ encounters=new Set((s.encounters||[]).filter(i=>Number.isInteger(i)&&foes[i]));
  packCount=Number.isSafeInteger(s.packCount)&&s.packCount>0?s.packCount:0;
  recentIds=Array.isArray(s.recentIds)?s.recentIds.slice(0,5):[];
  for(const c of named){
@@ -2235,7 +2310,7 @@ function pickStandard(pool,reward){
  let target=Math.random()*weights.reduce((a,b)=>a+b,0);
  return pool.find((_,i)=>(target-=weights[i])<0)||pool.at(-1)
 }
-function packRate(reward){return reward&&hasPerk('lucky')?20:10}
+function packRate(reward){return 10+(reward?growth('lucky'):0)}
 function countdown(reward){
  const left=10-packCount%10;
  const guarantee=heroes.every(discovered)?'네임드':'미발견 또는 네임드';
@@ -2262,30 +2337,63 @@ function draw(reward=false){
  if(reward)grant(cards);else save();
  showPack(cards,reward)
 }
+// [id, icon, label, colour, change per roll in percentage points, maximum, sign]
 const perkList=[
- ['rush','⚡','스킬 충전 시간 −25%','#87eaff'],
- ['speed','»','평타 간격 −20%','#9ff9b4'],
- ['power','✦','평타 피해 +20%','#ffb88d'],
- ['lucky','★','보상팩 네임드 20%','#ffdf76'],
- ['guard','◆','받는 피해 −25%','#bcb1ff']
+ ['rush','⚡','스킬 충전 시간','#87eaff',2,50,'−'],
+ ['speed','»','평타 간격','#9ff9b4',2,40,'−'],
+ ['power','✦','평타 피해','#ffb88d',3,Infinity,'+'],
+ ['lucky','★','네임드 확률','#ffdf76',1,20,'+'],
+ ['guard','◆','받는 피해','#bcb1ff',2,50,'−']
 ];
+function growth(id){
+ return run?.pos===11&&trophyBook.wins>0?(run.growth?.[id]||0):0
+}
 function currentPerk(){
  return run?.pos===11&&trophyBook.wins>0&&perkList.find(p=>p[0]===run.perk)
 }
-function hasPerk(id){return currentPerk()?.[0]===id}
+function raisePerk(p){
+ run.growth??={};
+ const before=growth(p[0]);
+ run.growth[p[0]]=Math.min(p[5],before+p[4]);
+ run.perk=p[0];run.stepGain=run.growth[p[0]]-before
+}
+function restoreGrowth(){
+ // Convert the previously rolled single-battle perk to the first permanent step.
+ if(!currentPerk()||run.growth)return false;
+ raisePerk(currentPerk());
+ return true
+}
 function prepareRematch(){
  if(run.pos!==11||!trophyBook.wins||currentPerk())return;
- run.perk=pick(perkList.filter(p=>p[0]!==run.lastPerk))[0];save()
+ const pool=perkList.filter(p=>growth(p[0])<p[5]);
+ const choices=pool.filter(p=>p[0]!==run.lastPerk);
+ raisePerk(pick(choices.length?choices:pool));save()
 }
 function consumePerk(){
- if(run.perk){run.lastPerk=run.perk;delete run.perk}
+ if(run.perk){run.lastPerk=run.perk;delete run.perk;delete run.stepGain}
 }
+function perkValue(p){
+ return p[0]==='lucky'?(10+growth('lucky'))+'%':(growth(p[0])?p[6]:'')+growth(p[0])+'%'
+}
+function perkText(p){return p[1]+' '+p[2]+' '+perkValue(p)}
 function perkChip(){
  const p=currentPerk();if(!p)return '';
- return `<div class="rematchPerk" style="--buff:${p[3]}"><i>${p[1]}</i><small>이번 전투</small><b>${p[2]}</b></div>`
+ return btn('growth',`<span class="growthNow"><i>${p[1]}</i><b>${p[2]} ${p[6]}${run.stepGain}${p[0]==='lucky'?'%p':'%'}</b><small>누적 효과 ›</small></span>
+ <span class="growthTotals">${perkList.map(k=>`<span style="color:${k[3]}" class="${k===p?'latestGain':''}">${k[1]} ${perkValue(k)}</span>`).join('')}</span>`,'rematchPerk growBar',`style="--buff:${p[3]}" aria-label="이번 강화 및 누적 효과"`)
 }
-function initialCharge(){return hasPerk('rush')?2250:3000}
-function hitTaken(n){return hasPerk('guard')?Math.round(n*.75):n}
+function growthInfo(){
+ popup('포덕 재도전 강화',`<div class="growthInfo">
+  ${perkList.map(p=>`<div class="gainRow" style="--buff:${p[3]}"><i>${p[1]}</i><div><b>${p[2]}</b><small>${p[0]==='lucky'?'보상팩 기본 10% · ':''}한 번에 ${p[6]}${p[4]}${p[0]==='lucky'?'%p':'%'}${isFinite(p[5])?' · 최대 '+(p[5]+(p[0]==='lucky'?10:0))+'%':''}</small></div><strong>${perkValue(p)}</strong></div>`).join('')}
+  <p>재도전할 때마다 하나씩 올라. 져도 누적 효과는 그대로야.</p>
+ </div>`)
+}
+function initialCharge(){return 30*(100-growth('rush'))}
+// Carry fractional damage forward so early upgrades also count on low-damage hits.
+function carriedHit(r,key,n,percent){
+ if(!percent)return n;
+ const points=n*(100+percent)+(r[key]??50);
+ r[key]=points%100;return Math.floor(points/100)
+}
 const $main=$('main'),modal=$('#modal'),logoURL=logo(),wrappers=packs.map((a,i)=>foil(i)),key='suda26.gym.raid01',roles=['공격','방어','회복'],skills=['강타','방어','회복'],skillColor=['#ffac91','#8edaff','#80efbf'];
 const pic=(src,cls='')=>'<'+'img class="'+cls+'" src="'+src+'" alt="">';
 const btn=(id,s,cls='dark',attrs='')=>`<button class="${cls}" data-cmd="${id}" ${attrs}>${s}</button>`;
@@ -2311,7 +2419,7 @@ const relicHues=relicTypes.map(([id])=>id===8?'#a1eaff':id===12?'#d5acff':hues[i
 const lastRelic=relicTypes.length-1;
 function plateIndex(type){return relicTypes.findIndex(pair=>pair.includes(type))}
 let trophyBook={wins:0,pieces:[]},migratingPlates=false;
-function save(){try{localStorage.setItem(key,JSON.stringify({run,packCount,fragments,forged,recentIds,trophyBook:{...trophyBook,paired:true},tickets,sound,pace,seen:[...seen],album:[...album]}))}catch{}}
+function save(){try{localStorage.setItem(key,JSON.stringify({run,upgradeReceipt,encounters:[...encounters],packCount,fragments,forged,recentIds,trophyBook:{...trophyBook,paired:true},tickets,sound,pace,seen:[...seen],album:[...album]}))}catch{}}
 try{let s=JSON.parse(localStorage.getItem(key));if(s){
  readCollection(s);
  if(s.trophyBook){
@@ -2328,7 +2436,15 @@ if(run){
  upgradeRaid();
  let recovered=false;
  for(const card of run.roster)if(card.copies>=rankCap){
-  addShard(card,card.copies-rankCap+1);card.copies=rankCap-1;recovered=true
+  const amount=card.copies-(rankCap-1),title=addShard(card,amount);
+  (upgradeReceipt??=[]).push({idx:card.idx,from:card.copies+1,title,amount});
+  card.copies=rankCap-1;recovered=true;
+  // Unflipped reward cards have already been granted. Do not animate a second promotion.
+  const receipt=run.added?.find(row=>row[0]===card.idx);
+  if(run.phase==='loot'&&receipt?.[1]==='승급!'){receipt[1]='조각';receipt[2]=title}
+  if(run.phase==='fail'&&run.loss?.idx===card.idx&&run.loss.tag==='승급!'){
+   Object.assign(run.loss,{tag:'조각',shard:title})
+  }
  }
  // A one-plate save can still have a sealed chest or an already read result.
  const single=Number.isInteger(run.drop);
@@ -2338,14 +2454,19 @@ if(run){
   run.drops=pending?drawRelics(trophyBook.pieces,id):[id];
   delete run.drop
  }
- upgradeFinale();if(migratingPlates||single||recovered)save()
+ upgradeFinale();
+ const met=trophyBook.wins?foes.length:run.pos+Number(['fight','won','reward','loot','victory'].includes(run.phase));
+ const oldSize=encounters.size;
+ for(let i=0;i<met;i++)encounters.add(i);
+ const updated=restoreGrowth();
+ if(migratingPlates||single||recovered||updated||oldSize!==encounters.size)save()
 }
 function beep(f=500,d=.09,end=f*.7){
  if(!sound)return;try{ctx??=new AudioContext();if(ctx.state==='suspended')ctx.resume();let t=ctx.currentTime,o=ctx.createOscillator(),v=ctx.createGain();o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);v.gain.setValueAtTime(.033,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ctx.destination);o.start();o.stop(t+d)}catch{}
 }
 function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').classList.add('up');timer=setTimeout(()=>$('#toast').classList.remove('up'),2100)}
 function head(){
- $('header').innerHTML=`<div class="row brand">${ico('cookie')}<b>수다방 <span>2026</span></b></div><div class="hud">${dexButton()}${btn('reset','<span>↺</span><b>리셋</b>','ui resetBtn','aria-label="진도 리셋" title="진도 리셋"')}${mode!=='home'&&!(trophyBook.wins&&mode==='map')?btn('home',ico('home'),'ui','aria-label="처음 화면"'):''}${btn('sound',ico(sound?'on':'off'),'ui','aria-label="효과음" aria-pressed="'+sound+'"')}${btn('help',ico('ask'),'ui','aria-label="게임 방법"')}</div>`
+ $('header').innerHTML=`<div class="row brand">${ico('cookie')}<b>수다방 <span>2026</span></b></div><div class="hud">${dexButton()}${btn('reset','<span>↺</span><b>리셋</b>','ui resetBtn','aria-label="진도 리셋" title="진도 리셋"')}${mode!=='home'&&mode!=='receipt'&&!(trophyBook.wins&&mode==='map')?btn('home',ico('home'),'ui','aria-label="처음 화면"'):''}${btn('sound',ico(sound?'on':'off'),'ui','aria-label="효과음" aria-pressed="'+sound+'"')}${btn('help',ico('ask'),'ui','aria-label="게임 방법"')}</div>`
 }
 function show(v,html){
  let repeat=mode===v&&v==='fight',offset=window.scrollY;
@@ -2357,6 +2478,7 @@ function show(v,html){
 let offer=[];
 function home(again=false){
  opening=null;
+ if(upgradeReceipt)return showReceipt();
  if(run&&trophyBook.wins)return rematchHome();
  if(!again){redraw=true;startOffers()}
  const p=packs[activePack()];show('home',`<section class="lobby"><h1 class="logo"><img alt="스킷몬스터" src="${logoURL}"></h1><div class="tag">${raidMode?'악타입 체육관 · 오토배틀':'악타입 체육관 러시'}</div>
@@ -2391,7 +2513,8 @@ function prizeTag(tag){
 }
 function showPack(cards,reward=false){
  const flipped=reward?run.reveal.flipped??=[]:[];
- opening={cards,reward,flipped};
+ const rematch=reward&&run.pos===11&&trophyBook.wins>1;
+ opening={cards,reward,flipped,rematch};
  opening.art=cards.map(c=>{const image=new Image();image.src=fullSprite(c);return image});
  const label=reward?'미지의 팩':packs[activePack()][0]+' 팩';
  const color=reward?'#bb8aff':packs[activePack()][2];
@@ -2419,19 +2542,47 @@ function paintCard(i,animate){
  if(tag&&!tag.startsWith('NEW'))b.classList.add('promoted');
  b.classList.add('turned')
 }
+function revealOne(i){
+ const c=opening.cards[i];
+ opening.flipped.push(i);
+ if(c.title)album.add(c.title);else seen.add(c.idx);
+ paintCard(i,true)
+}
+function turnAll(){
+ if(busy||mode!=='reveal'||!opening?.rematch)return;
+ const {cards,flipped}=opening;
+ const left=cards.map((_,i)=>i).filter(i=>!flipped.includes(i));
+ if(!left.length)return;
+ const button=$('[data-cmd=turnAll]');
+ busy=true;button.disabled=true;
+ const featured=left.find(i=>cards[i].title);
+ const focus=featured??left.at(-1);
+ // The pack was already granted. Only record the unseen faces, in a single save.
+ for(const [order,i] of left.entries()){
+  const el=$('[data-cmd=turn-'+i+']');
+  el.querySelector('.cardSpin').style.transitionDelay=order*45+'ms';
+  el.classList.add('quickFlip');
+  el.style.setProperty('--stagger',order*45+'ms');
+  revealOne(i)
+ }
+ save();beep(featured===undefined?420:600,.28,featured===undefined?920:1780);
+ button.textContent='공개 중…';
+ setTimeout(()=>{
+  busy=false;
+  if(button.isConnected)readCard(focus)
+ },505+45*(left.length-1))
+}
 function turnCard(i){
  if(mode!=='reveal'||!opening?.cards[i])return;
- const {flipped,cards,reward}=opening,c=cards[i];
+ const {flipped,cards}=opening,c=cards[i];
  if(!flipped.includes(i)){
-  flipped.push(i);
-  if(c.title)album.add(c.title);else seen.add(c.idx);
-  save();paintCard(i,true);readCard(i);spotlight(i,true);beep(c.title?450:330+flipped.length*38,c.title?.38:.11,c.title?1830:820);return
+  revealOne(i);save();readCard(i);spotlight(i,true);beep(c.title?450:330+flipped.length*38,c.title?.38:.11,c.title?1830:820);return
  }
  readCard(i);spotlight(i)
 }
 function readCard(i){
  const {flipped,cards,reward}=opening,c=cards[i],complete=flipped.length===cards.length;
- const panel=$('.cardRead'),button=$('[data-cmd=finishPack]');
+ const panel=$('.cardRead'),button=$('.unpack .primary');
  all('.onTable').forEach((b,j)=>b.classList.toggle('reading',j===i));
  const count=' <span class="countFlip">'+flipped.length+' / '+cards.length+'</span>';
  if(c){
@@ -2440,6 +2591,13 @@ function readCard(i){
   const shard=reward&&run.added[i][2];
   panel.innerHTML=`<div class="line">${type(c)}<b>${c.name}</b><small style="color:${skillColor[c.r]}">${roleName(c)}</small>${compactStats(owned,!reward)}${count}</div><p>${esc(cardFlavor(c))+(shard?'　·　'+esc(shard)+' 조각 +1':'')}</p>`
  }else panel.innerHTML='<div class="line"><b>어떤 카드부터 열어 볼까?</b>'+count+'</div><p>원하는 순서대로 한 장씩 눌러 줘.</p>';
+ if(opening.rematch&&!complete){
+  button.dataset.cmd='turnAll';
+  button.disabled=false;
+  button.innerHTML='모두 열기 <small>'+(cards.length-flipped.length)+'장</small>';
+  return
+ }
+ button.dataset.cmd='finishPack';
  button.disabled=!complete;
  button.innerHTML=complete?(reward?afterPrizeLabel():'파트너 고르기')+' '+ico('go'):'남은 카드 '+(cards.length-flipped.length)+'장';
  if(complete)$('.unpack h2').textContent='다섯 장 모두 공개!'
@@ -2524,10 +2682,11 @@ function hpMax(){return 45+4*run.fallen}
 function health(c){return run.vitals[c.idx]}
 function living(){return run.party.filter(c=>health(c)>0)}
 function basePeriod(c){return 1090+((c.idx*29+11)%53)*20}
-function autoPeriod(c){return Math.round(basePeriod(c)*(hasPerk('speed')?.8:1))}
+function autoPeriod(c){return Math.round(basePeriod(c)*(100-growth('speed'))/100)}
 function periodLabel(c){return (autoPeriod(c)/1000).toFixed(2)+'초'}
-function recharge(c){return [6000,8000,7000][c.r]*(hasPerk('rush')?.75:1)}
-function normalHit(c,extra=bonus()){const n=plateBoost(c)+ [9,8,7][c.r]+Math.round((basePeriod(c)-1600)/270)+(c.title?2:0)+2*(rankOf(c)-1)+extra;return hasPerk('power')?Math.round(n*1.2):n}
+function recharge(c){return [6000,8000,7000][c.r]*(100-growth('rush'))/100}
+function baseHit(c,extra=bonus()){return plateBoost(c)+ [9,8,7][c.r]+Math.round((basePeriod(c)-1600)/270)+(c.title?2:0)+2*(rankOf(c)-1)+extra}
+function normalHit(c,extra=bonus()){return Math.round(baseHit(c,extra)*(100+growth('power'))/100)}
 function activeName(c){return ['발사','보호막','회복'][c.r]}
 function skillPower(c){return normalHit(c)*4+[28,4,6][c.r]}
 function leaders(){return run.slots.map(id=>run.party.find(c=>c.idx===id))}
@@ -2582,7 +2741,8 @@ function partnerMenu(initial,challenge=false){
  ${initial?'':'<div class="hintHp">'+(hp?'HP '+hp+' / '+hpMax():'기절')+'</div>'}</div><span class="picked">${where>=0?where+1:''}</span>`,
  'collectible'+(c.title?' named':'')+(hp?'':' fainted'),`aria-pressed="${where>=0}" ${hp?'':'disabled'}`)
  }).join('')}</div>
- <div class="partnerFoot">${initial?btn('redraw',redraw?'팩 다시 고르기 ×1':'다시 뽑기 ×0','dark',redraw?'':'disabled'):btn('backmap','돌아가기')}
+ <div class="partnerFoot">${initial?btn('redraw',redraw?'다시 뽑기 ×1':'다시 뽑기 ×0','dark',redraw?'':'disabled'):btn('backmap','돌아가기')}
+ ${btn('autoPick','<span aria-hidden="true">✦</span> 자동추천','autoPick','aria-label="자동추천"')}
  ${btn('confirmPartner',ready?'파트너 확정':'파트너 '+picks.length+'/'+total,'primary',ready?'':'disabled')}</div></section>`)
 }
 function pickPartner(i){
@@ -2591,6 +2751,21 @@ function pickPartner(i){
  if(picks.includes(i))picks.splice(picks.indexOf(i),1);
  else if(picks.length<3)picks.push(i);
  else return toast('바꿀 멤버를 먼저 눌러 줘.');
+ updatePartners()
+}
+function autoPartners(){
+ if(mode!=='draft'&&mode!=='partners')return;
+ // displayOrder is already sorted by damage per second, rank and stable ID.
+ const eligible=displayOrder.map((c,i)=>i).filter(i=>mode==='draft'||health(displayOrder[i])>0);
+ const balanced=[0,1,2].map(role=>eligible.find(i=>displayOrder[i].r===role)).filter(i=>i!==undefined);
+ picks=[...new Set([...balanced,...eligible])].slice(0,3);
+ updatePartners();
+ for(const b of all('.partnerCards [aria-pressed=true] .picked')){
+  b.animate([{scale:.55,filter:'brightness(2)'},{scale:1.27,offset:.6},{scale:1}],{duration:310})
+ }
+}
+function updatePartners(){
+ const initial=mode==='draft';
  all('.partnerCards button').forEach((b,j)=>{const k=picks.indexOf(j);b.setAttribute('aria-pressed',k>=0);b.querySelector('.picked').textContent=k<0?'':k+1});
  const btn=$('[data-cmd=confirmPartner]'),total=initial?3:Math.min(3,living().length);btn.disabled=picks.length!==total;btn.textContent=btn.disabled?'파트너 '+picks.length+'/'+total:'파트너 확정'
 }
@@ -2909,7 +3084,7 @@ async function castScene(field,units,pi,actor,impact){
  const allies=units.map(unitBox),boss=unitBox(field.querySelector('.bigBoss'),-1);
  const origin=allies[pi],target=boss;
  const livingPos=allies.filter(p=>health(run.party[p.i])>0);
- const lineText=actor.choices?.length?pick(actor.choices):actor.q;
+ const lineText=battleLine(actor);
  const quote=['(엄지척이모티콘)','(따봉이모티콘)'].includes(lineText)?'👍':lineText;
  const tint=heal?'#5dfdb0':support?'#69dfff':'#ffc456';
  const light=heal?'#f7ffaf':support?'#dafeff':'#fff9cc';
@@ -3152,7 +3327,7 @@ async function meteorStorm(field,units,boss,impact){
  const surface=canvas(800,840),g=surface.getContext('2d');
  surface.className='castCanvas';surface.dataset.cast='boss';
  const speech=document.createElement('div');
- const line=boss.choices?.length?pick(boss.choices):boss.q;
+ const line=battleLine(boss);
  const letters=typeof Intl.Segmenter==='function'?
   Array.from(new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(line),part=>part.segment):Array.from(line);
  speech.className='stormSpeech'+(letters.length>46?' longLine':'');
@@ -3422,7 +3597,7 @@ function resetDialog(){
 function eraseProgress(){
  if(!modal.open||!$('.resetOptions'))return;
  const full=$('input[name=wipe]:checked').value==='all';
- if(full){seen.clear();album.clear();packCount=0;recentIds=[];fragments={};forged={};tickets=0;trophyBook={pieces:[],wins:0}}
+ if(full){seen.clear();album.clear();encounters.clear();upgradeReceipt=null;packCount=0;recentIds=[];fragments={};forged={};tickets=0;trophyBook={pieces:[],wins:0}}
  if(trophyBook.wins){if(!['reward','loot','sealed','won'].includes(run.phase)){run.phase='map';delete run.drops}revive();delete run.raid;delete run.loss;delete run.reviewed}else run=null;
  picks=[];chosen=1;hand=[];entry=[];redraw=true;log='';reaction='';
  modal.close();save();home();toast(full?'게임 기록을 모두 지웠어.':trophyBook.wins?'이번 전투를 초기화했어.':'이번 모험을 초기화했어.')
@@ -3451,6 +3626,7 @@ function chooseZone(coords,count){
  return {x,y,radius,hits:hits.length?hits:[near[0].i]}
 }
 function raidBattle(){
+ encounters.add(run.pos);
  const r=run.raid,boss=foes[run.pos],team=leaders(),coords=places();
  save();
  show('fight',`<section class="panel fight raid">
@@ -3534,11 +3710,11 @@ function raidBattle(){
    skill.querySelector('small').textContent=!health(c)?'기절':paused?'정지':wait?timer(wait):casting?'준비':'터치!';
    skill.querySelector('.chargeFill').style.height=health(c)?clamp(100*(1-wait/(r.uses[i]?recharge(c):initialCharge())),0,100)+'%':'0'
   });
-  $('.readyNote').textContent=guardsVisible()?'보호막 '+timer(r.immuneUntil-r.ms):currentPerk()?currentPerk()[1]+' '+currentPerk()[2]:buttons.some(b=>!b.disabled)?'빛나는 스킬을 눌러 줘!':'스킬 충전 중'
+  $('.readyNote').textContent=guardsVisible()?'보호막 '+timer(r.immuneUntil-r.ms):currentPerk()?perkText(currentPerk()):buttons.some(b=>!b.disabled)?'빛나는 스킬을 눌러 줘!':'스킬 충전 중'
  }
  function normal(i){
   const c=run.party[i];if(!health(c))return;
-  const damage=normalHit(c);run.enemy=Math.max(0,run.enemy-damage);
+  const damage=carriedHit(r,'out'+i,baseHit(c),growth('power'));run.enemy=Math.max(0,run.enemy-damage);
   run.last=i;run.turns++;
   bump(units[i].querySelector('img'),(50-coords[i].x)*.22,-16);
   pellet(field,coords[i],skillColor[c.r]);
@@ -3548,10 +3724,11 @@ function raidBattle(){
    bump(enemy,(i%3-1)*3,-2,true);beep(283+i%3*45,.042,135)
   }
  }
- function damageParty(indices,damage,wave=-1){
+ function damageParty(indices,incoming,wave=-1){
   const blocked=guardsVisible();
   for(const i of indices){
    const c=run.party[i],pos=coords[i];if(!health(c))continue;
+   const damage=blocked?0:carriedHit(r,'in'+i,incoming,-growth('guard'));
    if(!blocked){
     run.vitals[c.idx]=Math.max(0,health(c)-damage);
     bump(units[i].querySelector('img'),0,9,true)
@@ -3568,7 +3745,7 @@ function raidBattle(){
   if(!area)area=chooseZone(coords,r.swings);
   if(!area)return;
   bump(enemy,(area.x-50)*.22,13);
-  damageParty(area.hits,hitTaken(bossDamage()));beep(164,.13,51);
+  damageParty(area.hits,bossDamage());beep(164,.13,51);
   const splash=zone.cloneNode(false);splash.className='zoneMark impactZone';field.append(splash);
   setTimeout(()=>splash.remove(),380);
   r.swings++;r.enemyAt=r.ms+attackGap();clearZone()
@@ -3591,7 +3768,7 @@ function raidBattle(){
   function impact(wave){
    if(enemyCast){
     // Three real hits, with the same total damage and one cooldown per cast.
-    const total=hitTaken(bossDamage()+3);
+    const total=bossDamage()+3;
     const portion=Math.floor(total*(wave+1)/3)-Math.floor(total*wave/3);
     damageParty(run.party.map((_,i)=>i),portion,wave);
     if(wave===2){
@@ -4142,7 +4319,7 @@ function shardIcon(){
 function showDex(tab='all',restore=false){
  if(!restore)shelfScroll=0;
  shelf=tab;
- const total=catalogue.filter(discovered).length,shine=named.filter(discovered).length;
+ const total=catalogue.filter(discovered).length+encounters.size,shine=named.filter(discovered).length;
  const rows=groups.map(([type],t)=>{
   const members=catalogue.filter(c=>c.t===t&&(tab==='all'||tab==='seen'&&discovered(c)||tab==='gold'&&c.title||tab==='parts'&&c.title&&shardCount(c.title)));
   if(!members.length)return '';
@@ -4155,11 +4332,11 @@ function showDex(tab='all',restore=false){
    return btn('entry-'+i,`${badge}<span class="dexImage">${pic(sprite(c))}${known?'':'<i>?</i>'}</span><span class="dexName">${label}</span>${stock}`,'dexCell'+(gold?' foil':'')+(known?' known':' masked'),`aria-label="${known?label:gold?'미발견 네임드':'미발견 카드'}${amount?' 조각 '+amount+'개':''}" ${known||amount?'':'disabled'}`)
   }).join('');
   return `<section style="--tint:${hues[t]}"><div class="dexType"><b>${type} 타입</b><span>${members.filter(discovered).length} / ${members.length}</span></div><div class="dexGrid">${cells}</div></section>`
- }).join('');
- const empty=tab==='parts'?'26성 이후 중복 카드는 네임드 조각으로 바뀌어.<br>같은 조각 26개를 모으면 한 장을 만들 수 있어.':'카드를 뒤집으면 여기에 기록돼.';
- const tabs=[['all','전체'],['seen','발견'],['gold','네임드'],['parts','조각']].map(([id,text])=>btn('filter-'+id,text,'dexFilter',`aria-pressed="${tab===id}"`)).join('');
- popup('캐릭터 도감',`<div class="dexStats"><span>발견 <strong>${total} / ${catalogue.length}</strong></span><span>✦ 네임드 <strong>${shine} / ${named.length}</strong></span></div>
- <div class="dexLine"><i style="width:${100*total/catalogue.length}%"></i></div>
+ }).join('')+bossShelf(tab);
+ const empty=tab==='parts'?'10성 이후 중복 카드는 네임드 조각으로 바뀌어.<br>같은 조각 26개를 모으면 한 장을 만들 수 있어.':'카드를 뒤집으면 여기에 기록돼.';
+ const tabs=[['all','전체'],['seen','발견'],['gold','네임드'],['parts','조각'],['dark','악타입']].map(([id,text])=>btn('filter-'+id,text,'dexFilter',`aria-pressed="${tab===id}"`)).join('');
+ popup('캐릭터 도감',`<div class="dexStats"><span>발견 <strong>${total} / ${catalogue.length+foes.length}</strong></span><span>✦ 네임드 <strong>${shine} / ${named.length}</strong></span></div>
+ <div class="dexLine"><i style="width:${100*total/(catalogue.length+foes.length)}%"></i></div>
  <div class="dexTabs">${tabs}</div><div class="dexScroll">${rows||'<p class="emptyDex">'+empty+'</p>'}</div>`);
  modal.classList.add('dexModal');
  $('.dexScroll').scrollTop=shelfScroll
@@ -4205,23 +4382,61 @@ function forgeNamed(i){
  album.add(c.title);save();beep(610,.38,1720);
  map();dexDetail(i,true)
 }
+function bossShelf(tab){
+ if(!['all','dark','seen'].includes(tab))return '';
+ const cells=foes.map((c,i)=>{
+  const known=encounters.has(i);if(!known&&tab==='seen')return '';
+  const label=known?esc(c.name):'???';
+  return btn('bossEntry-'+i,`<span class="dexImage">${pic(sprite(c))}${known?'':'<i>?</i>'}</span><span class="dexName">${label}</span>`,
+   'dexCell bossCell '+(known?'known':'masked'),`aria-label="${known?label:'미발견 보스'}" ${known?'':'disabled'}`)
+ }).join('');
+ if(!cells)return '';
+ return `<section class="bossShelf" style="--tint:#fc91b0"><div class="dexType"><b>악타입 보스</b><span>${encounters.size} / ${foes.length}</span></div><div class="dexGrid">${cells}</div></section>`
+}
+function bossDetail(i){
+ if(!encounters.has(i)||!foes[i])return;
+ if($('.dexScroll'))shelfScroll=$('.dexScroll').scrollTop;
+ const c=foes[i];
+ const history=['술김에 선넘다가 자진 강퇴','홧김에 보룸에서 완장뒷담..','','','','','진짜 친구가 만들고싶었던 안타까운 아이'];
+ popup('악타입 보스',`<div class="dexFocus" style="--tint:#dd5d88">
+ <div class="dexHero">${pic(fullSprite(c))}</div>
+ <span class="bossRegion">${c.f}라운드 · ${floors[c.f-1]}</span>
+ <h3>${esc(c.name)}</h3><p>${esc(history[i]||'(작성중)')}</p>
+ </div>${btn('shelf','도감으로','dark dexReturn')}`);
+ modal.classList.add('dexDetail')
+}
+function showReceipt(){
+ const total=upgradeReceipt.reduce((n,row)=>n+row.amount,0);
+ const rows=upgradeReceipt.map(({idx,from,title,amount})=>`<div class="settledRow">
+  ${pic(sprite(heroes[idx]))}<div><b>${heroes[idx].name}</b> <small>★${from} → ★${rankCap}</small><span>${esc(title)}</span></div>
+  <strong>${shardIcon()}+${amount}</strong></div>`).join('');
+ show('receipt',`<section class="panel settlement">
+ <div class="heading"><div class="eyebrow">✦　업데이트 보상　✦</div><h2>네임드 조각 <strong>+${total}</strong></h2></div>
+ <p>최대 등급이 10성으로 바뀌었어.<br>넘친 별 하나당 조각 하나를 도감에 넣었어.</p>
+ <div class="settledList">${rows}</div>
+ ${btn('receiptDone','확인 '+ico('go'),'primary')}
+ </section>`)
+}
 function popup(title,content,wide=false){
  modal.className=wide?'wide':'';
  modal.innerHTML=`<div class="titlebar"><h2 id="dialogTitle">${title}</h2>${btn('close',ico('close'),'ui','aria-label="닫기"')}</div>`+content;
  if(!modal.open)modal.showModal();modal.scrollTop=0
 }
 function help(){popup('게임 방법',`<div class="help">
- <h3>1　전원 출전</h3><p>팩에서 나온 다섯 명이 함께 싸워. 같은 역할도 중복해서 세 명을 고를 수 있어. 선택한 순서대로 스킬 버튼이 배치돼. 보스마다 파트너를 바꿀 수 있어. 카드는 초당 평타 피해가 높은 순으로 나와. 다른 동료들도 자기 주기에 맞춰 자동으로 공격해.</p>
+ <h3>1　전원 출전</h3><p>팩에서 나온 다섯 명이 함께 싸워. 같은 역할도 중복해서 세 명을 고를 수 있어. 선택한 순서대로 스킬 버튼이 배치돼. 자동추천은 공격·방어·회복을 한 명씩 고르고 빈자리는 초당 평타 피해가 높은 순으로 채워. 보스마다 파트너를 바꿀 수 있어. 카드는 초당 평타 피해가 높은 순으로 나와. 다른 동료들도 자기 주기에 맞춰 자동으로 공격해.</p>
  <h3>2　스킬</h3><p>버튼이 차올라 빛나면 눌러 줘. 첫 충전은 3초야. 이후 발사 6초, 보호막 8초, 회복 7초마다 각각 다시 쓸 수 있어. 발사는 큰 피해를 주고, 보호막은 2초 동안 전원을 무적으로 만들어. 회복은 살아 있는 동료의 HP를 채워. 기절한 멤버는 공격할 수 없어.</p>
  <h3>3　보스 공격</h3><p>평타는 붉은 원 안의 동료들을 공격해. 보스의 스킬이 충전되면 메테오가 세 번 떨어져. 살아 있는 동료가 모두 맞아. 포덕은 체력이 절반 아래로 떨어지면 공격이 빨라져.</p>
  <h3>4　라운드 돌파</h3><p>상대를 이기면 생존 멤버가 HP 15를 회복해. 1~4라운드를 깨면 모두 살아나고 공격 +1과 미지의 팩을 받아. 새 동료는 자동 합류하고, 중복은 별이 하나 늘고 평타가 2 강해져. 네임드 기본 확률은 팩당 10%야. 시작팩과 보상팩을 합쳐 매 10번째 팩은 미발견 카드나 네임드를 한 장 이상 보장해. 일반 카드를 다 발견한 뒤에는 10번째 팩에 네임드가 반드시 나와.</p>
- <h3>5　재도전</h3><p>전멸하면 카드 한 장을 받고 이번 라운드의 첫 보스부터 다시 싸워. 전원 최대 HP가 4, 공격력이 2 올라가.</p><h3>6　26년도의 조각</h3><p>포덕을 이길 때마다 미지의 팩을 하나 받아. 팩을 연 뒤 상자에서 일반 조각 두 개 또는 얼음·고스트 한 개가 나와. 순서는 무작위야. 같은 속성 동료의 공격력이 3 올라가고, 얼음·고스트는 두 속성에 모두 적용돼. 마지막 상자에는 악·벌레만 들어 있어. 열두 조각을 다 모으면 편지가 도착해. 첫 승리 뒤에는 포덕한테만 다시 도전할 수 있어. 이길 때마다 포덕이 조금씩 강해져. 재도전할 때마다 이번 전투에만 적용되는 강화 효과가 하나 붙어.</p><h3>7　도감과 조각</h3><p>같은 캐릭터는 네임드와 별을 공유해. 26성 이후 중복 한 장당 네임드 조각 한 개를 받아. 전용 네임드가 있으면 그중 한 종류, 없으면 전체 네임드 중 한 종류야. 같은 조각 26개를 모으면 맵에서 도감의 조각 탭을 열어 해당 카드를 만들 수 있어.</p></div>`)}
+ <h3>5　재도전</h3><p>전멸하면 카드 한 장을 받고 이번 라운드의 첫 보스부터 다시 싸워. 전원 최대 HP가 4, 공격력이 2 올라가.</p><h3>6　26년도의 조각</h3><p>포덕을 이길 때마다 미지의 팩을 하나 받아. 팩을 연 뒤 상자에서 일반 조각 두 개 또는 얼음·고스트 한 개가 나와. 순서는 무작위야. 같은 속성 동료의 공격력이 3 올라가고, 얼음·고스트는 두 속성에 모두 적용돼. 마지막 상자에는 악·벌레만 들어 있어. 열두 조각을 다 모으면 편지가 도착해. 첫 승리 뒤에는 포덕한테만 다시 도전할 수 있어. 이길 때마다 포덕이 조금씩 강해져. 재도전할 때마다 무작위 특성 하나가 성장해. 이전에 받은 효과와 함께 계속 적용돼.</p><h3>7　도감과 조각</h3><p>같은 캐릭터는 네임드와 별을 공유해. 10성 이후 중복 한 장당 네임드 조각 한 개를 받아. 전용 네임드가 있으면 그중 한 종류, 없으면 전체 네임드 중 한 종류야. 같은 조각 26개를 모으면 맵에서 도감의 조각 탭을 열어 해당 카드를 만들 수 있어.</p></div>`)}
 function confirmGame(title,txt,id){popup(title,`<div class="help"><p>${txt}</p></div><div class="actions">${btn('close','취소')}${btn(id,'계속','primary')}</div>`)}
 function command(str){
  if(busy)return;
  const [action,val]=str.split('-'),i=Number(val);
  if(action!=='sound'&&action!=='beamSkill')beep(570,.05,470);
  switch(action){
+ case 'receiptDone':if(mode==='receipt'){upgradeReceipt=null;save();home()}return;
+ case 'growth':return growthInfo();
+ case 'bossEntry':return bossDetail(i);
  case 'dex':return showDex();
  case 'filter':return showDex(val);
  case 'entry':return dexDetail(i);
@@ -4241,8 +4456,10 @@ function command(str){
  case 'pack':return choose(i);
  case 'open':return openPack();
  case 'turn':return turnCard(i);
+ case 'turnAll':return turnAll();
  case 'finishPack':return finishPack();
  case 'redraw':return redrawOffer();
+ case 'autoPick':return autoPartners();
  case 'partner':return pickPartner(i);
  case 'confirmPartner':return confirmPartner();
  case 'replace':modal.close();return confirmPartner(true);
@@ -4277,7 +4494,7 @@ document.addEventListener('keydown',e=>{
  let action={home:'pack',reveal:'turn',draft:'partner',partners:'partner'}[mode];
  if(action&&/^[1-9]$/.test(e.key))$('[data-cmd="'+action+'-'+(Number(e.key)-1)+'"]')?.click();
  if(e.key==='Enter'&&!e.target.closest('button')){
-  let a={reveal:'finishPack',sealed:'openRelic',piece:'pieceNext',letter:'story',home:trophyBook.wins?'resume':'open',prize:'unseal',draft:'confirmPartner',partners:'confirmPartner',map:'fight',fail:'retry'}[mode];
+  let a={receipt:'receiptDone',reveal:$('.unpack .primary')?.dataset.cmd,sealed:'openRelic',piece:'pieceNext',letter:'story',home:trophyBook.wins?'resume':'open',prize:'unseal',draft:'confirmPartner',partners:'confirmPartner',map:'fight',fail:'retry'}[mode];
   if(a)$('[data-cmd="'+a+'"]')?.click()
  }
 });
